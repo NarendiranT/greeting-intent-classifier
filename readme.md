@@ -51,20 +51,51 @@ than measured performance results.
 - Logistic Regression classifier.
 - CSV-based training dataset.
 - Model evaluation using classification metrics.
-- Reusable model and vectorizer artifacts.
+- Reusable single-file model pipeline artifact.
 - No LLM dependency for classification.
 
 ## Training Architecture
 
 ```mermaid
 flowchart TD
-    A[Labeled CSV Dataset] --> B[CountVectorizer]
-    B --> C[Train-Test Split]
-    C --> D[Logistic Regression]
-    D --> E[Model Evaluation]
-    E --> F[greeting_model.pkl]
-    B --> G[vectorizer.pkl]
+    A[Labeled CSV Dataset] --> B[Validate Columns, Values and Labels]
+    B --> C["Stratified 80:20 Split of Raw Text<br/>random_state=42"]
+    C --> D[Training Text and Labels]
+    C --> E[Held-out Test Text and Labels]
+    D --> F["Pipeline.fit()"]
+    subgraph P [Scikit-learn Pipeline]
+        direction TB
+        G[CountVectorizer] --> H[Logistic Regression]
+    end
+    F --> P
+    P --> I["Pipeline.predict() on Test Text"]
+    E --> I
+    I --> J[Model Evaluation]
+    P --> K[models/greeting_pipeline.joblib]
 ```
+
+### Leakage-Safe Training
+
+Earlier versions fitted `CountVectorizer` on the whole dataset
+and only then split the feature matrix, so the vocabulary
+included words that appear only in the test data. That is
+preprocessing data leakage.
+
+The training script now:
+
+- Splits the raw text and labels first (80:20,
+  `random_state=42`, stratified by label).
+- Builds one `Pipeline` of `CountVectorizer` and
+  `LogisticRegression`.
+- Fits the pipeline on the training split only, so the
+  vocabulary is learned exclusively from training data.
+- Evaluates by calling the fitted pipeline on the raw
+  held-out test text.
+- Saves the whole fitted pipeline as a single artifact.
+
+If a dataset cannot support a stratified split (for example,
+a class with a single sample), the script stops with an
+explanatory error.
 
 ## Potential Application Architecture
 
@@ -99,8 +130,8 @@ are not included in this repository.
 greeting_ml_model/
 ├── assets/
 │   └── banner.png
-├── greeting_model.pkl
-├── vectorizer.pkl
+├── models/
+│   └── greeting_pipeline.joblib
 ├── greeting_dataset.csv
 ├── trainer.py
 └── README.md
@@ -147,31 +178,40 @@ directory as `trainer.py`, so it can be run from any
 working directory, for example
 `python /path/to/greeting-intent-classifier/trainer.py`.
 
-The script generates the following files next to
-`trainer.py`:
+The script prints sample counts, class distribution and
+evaluation metrics, then generates a single artifact
+(the `models/` directory is created if needed):
 
-- `greeting_model.pkl`
-- `vectorizer.pkl`
+- `models/greeting_pipeline.joblib`
 
 ## Model Inference
 
+The artifact is the complete fitted pipeline, so it accepts
+raw text directly. No separate vectorizer is needed.
+
 ```python
+from pathlib import Path
+
 import joblib
 
-model = joblib.load("greeting_model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
+model_path = Path("models/greeting_pipeline.joblib")
+pipeline = joblib.load(model_path)
 
 messages = [
     "Hello, good morning!",
-    "How does vector search work?"
+    "What is Docker?"
 ]
 
-features = vectorizer.transform(messages)
-predictions = model.predict(features)
+predictions = pipeline.predict(messages)
+probabilities = pipeline.predict_proba(messages)
 
-for message, prediction in zip(messages, predictions):
-    print(f"{message}: {prediction}")
+for message, prediction, scores in zip(messages, predictions, probabilities):
+    print(f"{message}: {prediction} {scores}")
 ```
+
+Labels: `0` = non-greeting, `1` = greeting.
+`predict_proba()` columns follow `pipeline.classes_`
+(`[0, 1]`).
 
 Predictions use the label encoding defined in
 the training dataset.
@@ -194,22 +234,42 @@ not verified model predictions.
 
 ## Model Evaluation
 
-The training script reports:
+The training script reports metrics on the held-out test set:
 
+- Training and testing sample counts
+- Class distribution
 - Accuracy
-- Precision
-- Recall
-- F1-score
-- Class-level support
+- Precision, Recall and F1-score (binary averaging,
+  positive class `1` = greeting)
+- Classification report (class-level support)
+- Confusion matrix
 
-Verified evaluation results will be added after
-retraining with a leakage-safe preprocessing pipeline.
+Latest run (70 test samples, `random_state=42`):
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.8571 |
+| Precision | 0.8049 |
+| Recall | 0.9429 |
+| F1-score | 0.8684 |
+
+Confusion matrix (rows = actual, columns = predicted;
+order: non-greeting, greeting): `[[27, 8], [2, 33]]`.
+
+These values come from a small dataset and a single split.
+They are not a guarantee of production performance.
 
 ## Limitations
 
 - Performance depends on the training dataset.
 - Bag-of-Words does not capture full semantic context.
 - Unseen vocabulary may affect predictions.
+- The dataset contains duplicate sentences, so some test
+  sentences also appear in the training split, which may
+  make results optimistic.
+- Some non-greeting questions (for example,
+  "How does vector search work?") can be classified as
+  greetings.
 - Mixed greeting and question messages require
   additional evaluation.
 
