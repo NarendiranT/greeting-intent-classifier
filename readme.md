@@ -10,6 +10,7 @@
 ![scikit-learn 1.6.1](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E)
 ![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B)
 [![CI](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/NarendiranT/greeting-intent-classifier)](https://github.com/NarendiranT/greeting-intent-classifier/releases)
 [![Source code license: MIT](https://img.shields.io/badge/Source%20code-MIT-yellow.svg)](LICENSE)
 
 </div>
@@ -233,6 +234,8 @@ language variation on human-authored messages, and test calibration before
 choosing a threshold for a real application.
 
 ## License and release status
+
+[GitHub Releases](https://github.com/NarendiranT/greeting-intent-classifier/releases) · [Changelog](CHANGELOG.md) · [Release guide](docs/releasing.md)
 
 The [MIT license](LICENSE) covers original project source code.
 **Local experimentation only** for the new datasets and model.
