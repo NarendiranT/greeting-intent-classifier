@@ -49,7 +49,7 @@ jobs:
         run: |
           uv run --locked --extra inference pytest -q \
             --cov=dataset_validator --cov=trainer --cov=predictor \
-            --cov=schemas --cov=harness --cov-report=term-missing \
+            --cov=schemas --cov=harness --cov=logging_config --cov-report=term-missing \
             --cov-report=xml:coverage.xml --cov-report=html:htmlcov
 
       - name: Upload available coverage reports
