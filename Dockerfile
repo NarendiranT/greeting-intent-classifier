@@ -18,7 +18,7 @@ RUN groupadd --system classifier && \
 
 # Keep application code and weights owned by root. Only the home needs to be writable.
 COPY --from=dependencies /app/.venv /app/.venv
-COPY predictor.py schemas.py ./
+COPY logging_config.py predictor.py schemas.py ./
 COPY harness/__init__.py harness/app.py harness/cli.py ./harness/
 COPY models/greeting_pipeline.joblib ./models/
 COPY reports/dataset_quality.json ./reports/

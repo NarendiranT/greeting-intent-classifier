@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from logging_config import configure_logging
 from predictor import GreetingClassifier, MODEL_PATH
 from schemas import PredictionResult
 
@@ -55,6 +56,7 @@ def interactive(classifier: GreetingClassifier, as_json: bool) -> None:
 
 
 def main() -> int:
+    configure_logging()
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--text", help="One message")
@@ -103,15 +105,30 @@ def main() -> int:
                 else [classifier.predict(args.text)]
             )
             if args.output:
-                with args.output.open("x", encoding="utf-8") as out:
-                    out.write(serialize(results, batch) + "\n")
+                try:
+                    with args.output.open("x", encoding="utf-8") as out:
+                        out.write(serialize(results, batch) + "\n")
+                except FileExistsError:
+                    print(
+                        "Output already exists. Choose a new filename.", file=sys.stderr
+                    )
+                    return 1
+                except OSError:
+                    print(
+                        "Cannot write output. Check the directory and permissions.",
+                        file=sys.stderr,
+                    )
+                    return 1
             display(results, batch, args.json)
     except KeyboardInterrupt:
         return 130
-    except FileExistsError:
-        print("Output already exists. Choose a new filename.", file=sys.stderr)
+    except (OSError, RuntimeError):
+        print(
+            "Check the trusted model file, permissions and locked environment.",
+            file=sys.stderr,
+        )
         return 1
-    except (OSError, ValueError, TypeError, RuntimeError) as exc:
+    except (ValueError, TypeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0

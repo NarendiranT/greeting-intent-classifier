@@ -1,5 +1,6 @@
 """Inference using a trusted, already fitted greeting pipeline."""
 
+import logging
 from collections.abc import Sequence
 from dataclasses import replace
 from math import isclose
@@ -15,6 +16,8 @@ from sklearn.utils.validation import check_is_fitted
 
 from schemas import PredictionResult
 
+logger = logging.getLogger(f"greeting_classifier.{__name__}")
+
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "greeting_pipeline.joblib"
 
 
@@ -24,14 +27,18 @@ def _load_pipeline(path: Path) -> Pipeline:
         with path.open("rb") as stream:
             model = joblib.load(stream)
     except FileNotFoundError as exc:
-        raise FileNotFoundError(f"Greeting model not found: {path}") from exc
+        raise FileNotFoundError(
+            "Greeting model not found. Check the model path."
+        ) from exc
     except OSError as exc:
-        raise OSError(f"Cannot read greeting model {path}: {exc}") from exc
+        raise OSError("Cannot read greeting model. Check file permissions.") from exc
     except Exception as exc:
-        raise ValueError(f"Corrupt or incompatible Joblib artifact: {path}") from exc
+        raise ValueError(
+            "Corrupt or incompatible Joblib artifact. Restore the trusted model."
+        ) from exc
 
     if not isinstance(model, Pipeline) or len(model.steps) != 2:
-        raise ValueError(f"Expected a two-step scikit-learn Pipeline: {path}")
+        raise ValueError("Expected a two-step scikit-learn Pipeline.")
     vectorizer, classifier = model.steps[0][1], model.steps[1][1]
     if not (
         isinstance(vectorizer, CountVectorizer)
@@ -51,9 +58,9 @@ def _load_pipeline(path: Path) -> Pipeline:
             classifier, ["classes_", "coef_", "intercept_", "n_features_in_"]
         )
     except ValueError as exc:
-        raise ValueError(f"Pipeline is not fitted: {path}") from exc
+        raise ValueError("Pipeline is not fitted.") from exc
     if sorted(model.classes_.tolist()) != [0, 1]:
-        raise ValueError(f"Expected labels 0 and 1, got {model.classes_!r}")
+        raise ValueError("Expected model labels 0 and 1.")
     size = len(vectorizer.vocabulary_)
     if (
         not size
@@ -91,17 +98,51 @@ class GreetingClassifier:
         self.greeting_threshold = float(greeting_threshold)
         self.max_input_length = max_input_length
         self.max_batch_size = max_batch_size
-        model = _load_pipeline(Path(model_path))
-        self._vectorizer, self._classifier = model[0], model[1]
-        self._analyze = self._vectorizer.build_analyzer()
-        self._columns = {int(label): i for i, label in enumerate(model.classes_)}
+        start = perf_counter_ns()
+        try:
+            model = _load_pipeline(Path(model_path))
+            self._vectorizer, self._classifier = model[0], model[1]
+            self._analyze = self._vectorizer.build_analyzer()
+            self._columns = {int(label): i for i, label in enumerate(model.classes_)}
+        except FileNotFoundError:
+            logger.error("Model artifact missing")
+            raise
+        except OSError:
+            logger.error("Model artifact unreadable")
+            raise
+        except ValueError:
+            logger.error("Invalid or incompatible model artifact")
+            raise
+        except Exception as exc:
+            logger.error("Model initialization failed (%s)", type(exc).__name__)
+            raise RuntimeError(
+                "Model initialization failed. Check the trusted pipeline."
+            ) from exc
+        logger.info(
+            "Model loaded initialization_ms=%.3f",
+            (perf_counter_ns() - start) / 1_000_000,
+        )
 
     def predict(self, text: str) -> PredictionResult:
         """Predict one message without modifying its original text."""
-        return self.predict_batch([text])[0]
+        result = self._predict([text])[0]
+        logger.debug(
+            "Prediction duration_ms=%.3f route=%s reason=%s coverage=%.3f low_confidence=%s",
+            result.inference_latency_ms,
+            result.recommended_route,
+            result.routing_reason,
+            result.vocabulary_coverage,
+            result.is_low_confidence,
+        )
+        return result
 
     def predict_batch(self, texts: Sequence[str]) -> list[PredictionResult]:
         """Validate the full batch first. Each result carries amortized latency."""
+        return self._predict(texts, batch=True)
+
+    def _predict(
+        self, texts: Sequence[str], *, batch: bool = False
+    ) -> list[PredictionResult]:
         if isinstance(texts, (str, bytes, bytearray)) or not isinstance(
             texts, Sequence
         ):
@@ -136,8 +177,20 @@ class GreetingClassifier:
                 for text, label, row in zip(messages, labels, scores, strict=True)
             ]
         except Exception as exc:
-            raise RuntimeError("Greeting inference failed") from exc
+            logger.error("Inference failed (%s)", type(exc).__name__)
+            raise RuntimeError(
+                "Greeting inference failed. Check the model installation."
+            ) from exc
         elapsed_ms = (perf_counter_ns() - start) / 1_000_000
+        if batch and logger.isEnabledFor(logging.DEBUG):
+            greetings = sum(r.recommended_route == "greeting" for r in results)
+            logger.debug(
+                "Batch size=%d duration_ms=%.3f greeting_routes=%d rag_routes=%d",
+                len(results),
+                elapsed_ms,
+                greetings,
+                len(results) - greetings,
+            )
         return [
             replace(result, inference_latency_ms=elapsed_ms / len(messages))
             for result in results

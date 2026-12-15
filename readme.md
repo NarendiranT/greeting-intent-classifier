@@ -158,6 +158,7 @@ greeting-intent-classifier/
 │   ├── test_app.py
 │   ├── test_cli.py
 │   ├── test_dataset_validator.py
+│   ├── test_logging.py
 │   ├── test_predictor.py
 │   └── test_trainer.py
 ├── .dockerignore
@@ -169,6 +170,7 @@ greeting-intent-classifier/
 ├── dataset_validator.py
 ├── evaluate.py
 ├── greeting_dataset.csv
+├── logging_config.py
 ├── predictor.py
 ├── pyproject.toml
 ├── readme.md
@@ -331,9 +333,9 @@ uv run --locked --extra inference pytest -q
 uv run --locked --extra inference pytest --cov=dataset_validator --cov=trainer --cov=predictor --cov=schemas --cov=harness --cov-report=term-missing --cov-report=html
 ```
 
-The initial Python 3.12 run passed 18 core cases and skipped 2 UI cases
-without Streamlit. With the inference extra, all 20 passed and overall
-statement coverage was 73%. Open `htmlcov/index.html` for uncovered lines.
+On Python 3.12, 23 core cases passed and 2 UI cases skipped without
+Streamlit. With the inference extra, all 25 passed. The CI coverage
+command measured 72% statement coverage across the selected modules. Open `htmlcov/index.html` for uncovered lines.
 Coverage is informational and has no enforced minimum.
 
 ## Continuous Integration
@@ -458,10 +460,41 @@ If startup fails, check `docker info`, port availability and
 
 **Validation scope.** Both image manifests advertise Linux ARM64 and AMD64.
 Locked wheel-only dependency resolution succeeded for both targets.
-No Docker daemon was available on the ARM64 macOS validation host.
-Neither Linux image was built or run, so local image size, container health
-timing and layer reuse remain unmeasured. The inspect command above reports
-architecture and size after a successful build. This setup targets local use.
+The [GitHub-hosted Docker job for commit 7cee53d](https://github.com/NarendiranT/greeting-intent-classifier/actions/runs/49545589568/job/152545903933)
+passed the build, health, non-root, CLI and model checksum checks on its
+runner. That run predates the logging changes and covers only the runner
+architecture. Docker was unavailable on the local ARM64 Mac. The inspect
+command above reports image size and architecture after a local build.
+
+## Logging and Error Handling
+
+The CLI and Streamlit configure Python standard-library logging on the
+`greeting_classifier` namespace. Importing the predictor leaves logging
+configuration unchanged. Set `LOG_LEVEL` to `DEBUG`, `INFO` (default),
+`WARNING`, `ERROR` or `CRITICAL`, in any case. Invalid values produce a
+warning and fall back to `INFO`.
+
+```bash
+LOG_LEVEL=DEBUG uv run --locked python -m harness.cli --text "Hello" --json
+LOG_LEVEL=DEBUG uv run --locked --extra inference streamlit run harness/app.py
+LOG_LEVEL=DEBUG docker compose up -d
+docker compose logs -f greeting-classifier
+```
+
+INFO records successful model initialization and its duration. DEBUG adds
+single prediction duration, route, reason, vocabulary coverage and low
+confidence status. Each batch gets one summary with size, total duration
+and route counts. Application logs go to stderr with a timestamp, level
+and logger name. The CLI reserves stdout for results, so JSON remains
+parseable. Results and downloads contain the original text. Operational
+logs omit messages, tokens, CSV contents and model paths. The application
+does not write log files.
+
+For loading errors, check the trusted artifact, read permissions and locked
+dependencies. Correct blank or oversized inputs, thresholds outside
+0.5–1.0 and malformed CSV rows before retrying. Choose a new writable
+output path for exports. Failed inference produces an error without a
+substitute prediction.
 
 ## Interactive inference
 

@@ -2,6 +2,8 @@ services:
   greeting-classifier:
     build: .
     image: greeting-intent-classifier:local
+    environment:
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
     ports:
       - "127.0.0.1:${GREETING_PORT:-8501}:8501"
     restart: unless-stopped

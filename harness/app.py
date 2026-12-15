@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 import sys
 from copy import copy
 from io import StringIO
@@ -14,8 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from logging_config import configure_logging  # noqa: E402
 from predictor import GreetingClassifier  # noqa: E402
 from schemas import PredictionResult  # noqa: E402
+
+logger = logging.getLogger(f"greeting_classifier.{__name__}")
 
 REPORT = ROOT / "reports" / "dataset_quality.json"
 EXAMPLES = [
@@ -141,6 +145,7 @@ def single_panel(model: GreetingClassifier) -> None:
             try:
                 st.session_state.single = model.predict(text)
             except (TypeError, ValueError):
+                logger.debug("Single input rejected")
                 st.error(
                     f"Enter a nonblank message up to {model.max_input_length:,} characters."
                 )
@@ -206,6 +211,9 @@ def batch_panel(model: GreetingClassifier) -> None:
                     )
             st.session_state.batch = model.predict_batch(messages)
         except (ValueError, TypeError) as exc:
+            logger.debug(
+                "Batch validation rejected source=%s", "csv" if csv_mode else "text"
+            )
             st.error(str(exc))
         except RuntimeError:
             st.error("Batch inference failed. Check the model installation and retry.")
@@ -289,12 +297,13 @@ def information() -> None:
 
 
 def main() -> None:
+    configure_logging()
     st.set_page_config(page_title="Greeting Intent Classifier", layout="wide")
     st.title("Greeting Intent Classifier")
     st.write("Lightweight ML-based intent detection and confidence-aware RAG routing.")
     try:
         base = load_model()
-    except Exception:
+    except (OSError, ValueError, RuntimeError):
         st.error(
             "Model unavailable. Restore the trusted greeting pipeline and check the locked environment."
         )

@@ -2,6 +2,7 @@
 **
 !pyproject.toml
 !uv.lock
+!logging_config.py
 !predictor.py
 !schemas.py
 !harness/
