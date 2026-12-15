@@ -5,6 +5,13 @@ and [Semantic Versioning](https://semver.org/). See the [release guide](docs/rel
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Fixed
+
+- Align the application version and UV lockfile with the intended release tag.
+  The published v0.1.1 tag points to a commit that still declares 0.1.0.
+
 ## [0.1.1]
 
 ### Added
