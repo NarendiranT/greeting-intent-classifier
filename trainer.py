@@ -21,87 +21,26 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-BASE_DIR = Path(__file__).resolve().parent
-DATASET_PATH = BASE_DIR / "greeting_dataset.csv"
-MODEL_PATH = BASE_DIR / "models" / "greeting_pipeline.joblib"
+from dataset_validator import (
+    BASE_DIR,
+    CLASS_NAMES,
+    DATASET_PATH,
+    validate_dataset,
+    split_dataset as split_dataset,
+)
 
-TEXT_COLUMN = "Sentence"
-LABEL_COLUMN = "Label"
-# Existing label encoding, preserved from the dataset.
-CLASS_NAMES = {0: "non-greeting", 1: "greeting"}
+MODEL_PATH = BASE_DIR / "models" / "greeting_pipeline.joblib"
 POSITIVE_LABEL = 1
-TEST_SIZE = 0.2
-RANDOM_STATE = 42
 
 
 def load_dataset(path: Path = DATASET_PATH) -> Tuple[pd.Series, pd.Series]:
-    """Load and validate the dataset, returning raw texts and labels.
-
-    Raises:
-        FileNotFoundError: If the dataset file does not exist.
-        ValueError: If columns are missing, values are missing/blank, or
-            labels are outside the supported label encoding.
-    """
-    if not path.is_file():
-        raise FileNotFoundError(f"Dataset not found: {path}")
-
-    data = pd.read_csv(path)
-
-    missing_columns = {TEXT_COLUMN, LABEL_COLUMN} - set(data.columns)
-    if missing_columns:
-        raise ValueError(
-            f"Dataset is missing required column(s): {sorted(missing_columns)}"
-        )
-
-    if data[[TEXT_COLUMN, LABEL_COLUMN]].isna().any().any():
-        raise ValueError("Dataset contains missing values.")
-    if (data[TEXT_COLUMN].astype(str).str.strip() == "").any():
-        raise ValueError("Dataset contains blank sentences.")
-
-    invalid_labels = {
-        label.item() if hasattr(label, "item") else label
-        for label in data[LABEL_COLUMN].unique()
-        if label not in CLASS_NAMES
-    }
-    if invalid_labels:
-        raise ValueError(
-            f"Invalid label(s) {sorted(invalid_labels, key=str)}; "
-            f"expected one of {sorted(CLASS_NAMES)}."
-        )
-
-    return data[TEXT_COLUMN].astype(str), data[LABEL_COLUMN].astype(int)
-
-
-def split_dataset(
-    texts: pd.Series, labels: pd.Series
-) -> Tuple[pd.Series, pd.Series, pd.Series, pd.Series]:
-    """Split raw texts and labels (80:20, stratified) before any vectorizing.
-
-    Returns:
-        x_train, x_test, y_train, y_test.
-
-    Raises:
-        ValueError: If the dataset cannot support a stratified split.
-    """
-    try:
-        return train_test_split(
-            texts,
-            labels,
-            test_size=TEST_SIZE,
-            random_state=RANDOM_STATE,
-            stratify=labels,
-        )
-    except ValueError as error:
-        counts = labels.value_counts().sort_index().to_dict()
-        raise ValueError(
-            f"Cannot perform a stratified {1 - TEST_SIZE:.0%}/"
-            f"{TEST_SIZE:.0%} split. Each class needs enough samples to "
-            f"appear in both train and test sets (class counts: {counts}). "
-            f"Original error: {error}"
-        ) from error
+    """Return validated, deduplicated rows in source order."""
+    train, test, y_train, y_test = validate_dataset(path)
+    return pd.concat([train, test]).sort_index(), pd.concat(
+        [y_train, y_test]
+    ).sort_index()
 
 
 def build_pipeline() -> Pipeline:
@@ -196,8 +135,7 @@ def print_results(
 
 def main() -> None:
     """Run the full training workflow."""
-    texts, labels = load_dataset()
-    x_train, x_test, y_train, y_test = split_dataset(texts, labels)
+    x_train, x_test, y_train, y_test = validate_dataset()
 
     pipeline = train_pipeline(build_pipeline(), x_train, y_train)
     metrics = evaluate_pipeline(pipeline, x_test, y_test)

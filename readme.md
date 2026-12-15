@@ -59,9 +59,11 @@ than measured performance results.
 ```mermaid
 flowchart TD
     A[Labeled CSV Dataset] --> B[Validate Columns, Values and Labels]
-    B --> C["Stratified 80:20 Split of Raw Text<br/>random_state=42"]
-    C --> D[Training Text and Labels]
-    C --> E[Held-out Test Text and Labels]
+    B --> V[Check conflicts and deduplicate in memory]
+    V --> C["Stratified 80:20 Split of Raw Text<br/>random_state=42"]
+    C --> O[Verify zero normalized overlap]
+    O --> D[Training Text and Labels]
+    O --> E[Held-out Test Text and Labels]
     D --> F["Pipeline.fit()"]
     subgraph P [Scikit-learn Pipeline]
         direction TB
@@ -83,7 +85,8 @@ preprocessing data leakage.
 
 The training script now:
 
-- Splits the raw text and labels first (80:20,
+- Validates and deduplicates rows before splitting.
+- Splits the retained raw text and labels (80:20,
   `random_state=42`, stratified by label).
 - Builds one `Pipeline` of `CountVectorizer` and
   `LogisticRegression`.
@@ -130,8 +133,11 @@ are not included in this repository.
 greeting-intent-classifier/
 ├── models/
 │   └── greeting_pipeline.joblib
+├── reports/
+│   └── dataset_quality.json
 ├── .gitignore
 ├── .python-version
+├── dataset_validator.py
 ├── greeting_dataset.csv
 ├── pyproject.toml
 ├── readme.md
@@ -272,6 +278,51 @@ uv run --locked ruff format --check .
 In an activated pip development environment, omit `uv run --locked`.
 Use `ruff format .` to apply formatting.
 
+## Dataset quality
+
+Run either command from the repository root after installation.
+
+```bash
+uv run python dataset_validator.py  # Validate and check the split without fitting
+uv run python trainer.py            # Repeat validation, train, evaluate and save
+```
+
+Both commands write [the quality report](reports/dataset_quality.json)
+relative to the scripts, including on validation failure. The report
+records the CSV SHA-256, counts, warnings and errors. Unreached metrics
+are `null`. A failure returns a nonzero exit code and leaves any existing
+model in place.
+
+Each row in `greeting_dataset.csv` requires a text `Sentence` and a binary
+`Label` (0 for non-greeting, 1 for greeting). Empty CSV fields count as
+missing. Whitespace-only sentences count as blank. Missing columns,
+missing or invalid values, conflicting labels, absent classes and splits
+that cannot represent both classes in both partitions block training.
+
+All 346 original records passed the field checks. Sentence lengths ranged
+from 3 to 68 characters and averaged 18.24, measured on the original text
+of valid rows before deduplication.
+
+- Exact duplicates count complete repeated rows beyond the first (50).
+- Normalized groups count distinct comparison keys occurring more than
+  once among valid rows (50). These counts describe overlapping records.
+- Keys use Unicode NFC, case folding and whitespace trimming and collapsing.
+  Punctuation stays intact. The model receives the original first sentence
+  for each same-label group. This removes 50 rows in memory only.
+- No keys had conflicting labels. If a conflict occurs, review the key and
+  labels in the report before retraining. The validator never chooses a label.
+
+| Stage | Non-greeting (0) | Greeting (1) | Majority / minority |
+|---|---:|---:|---:|
+| Original | 175 (50.58%) | 171 (49.42%) | 1.023 |
+| Deduplicated | 145 (48.99%) | 151 (51.01%) | 1.041 |
+
+Any unequal class counts trigger an informational warning so even small
+differences are visible. Training uses the observed distribution unchanged.
+The stratified split produced 236 training and 60 testing rows. The
+intersection of their normalized sentence sets was empty. Any shared
+key stops training before the pipeline is fitted.
+
 ## Model Inference
 
 The artifact is the complete fitted pipeline, so it accepts
@@ -331,17 +382,18 @@ The training script reports metrics on the held-out test set:
 - Classification report (class-level support)
 - Confusion matrix
 
-Latest run (70 test samples, `random_state=42`):
+Both runs used `random_state=42`. Deduplication changed the held-out
+examples, so the difference cannot establish an improvement in generalization.
 
-| Metric | Value |
-|---|---|
-| Accuracy | 0.8571 |
-| Precision | 0.8049 |
-| Recall | 0.9429 |
-| F1-score | 0.8684 |
+| Metric | Original (70 test rows) | Deduplicated (60 test rows) |
+|---|---:|---:|
+| Accuracy | 0.8571 | 0.8667 |
+| Precision | 0.8049 | 0.8286 |
+| Recall | 0.9429 | 0.9355 |
+| F1-score | 0.8684 | 0.8788 |
 
-Confusion matrix (rows = actual, columns = predicted;
-order: non-greeting, greeting): `[[27, 8], [2, 33]]`.
+Deduplicated confusion matrix (actual rows, predicted columns in
+non-greeting, greeting order) is `[[23, 6], [2, 29]]`.
 
 These values come from a small dataset and a single split.
 They are not a guarantee of production performance.
@@ -351,9 +403,8 @@ They are not a guarantee of production performance.
 - Performance depends on the training dataset.
 - Bag-of-Words does not capture full semantic context.
 - Unseen vocabulary may affect predictions.
-- The dataset contains duplicate sentences, so some test
-  sentences also appear in the training split, which may
-  make results optimistic.
+- Normalized matching can miss paraphrases, punctuation variants and
+  other near-duplicates. Semantic overlap may remain across partitions.
 - Some non-greeting questions (for example,
   "How does vector search work?") can be classified as
   greetings.

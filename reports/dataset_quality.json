@@ -1,0 +1,66 @@
+{
+  "sha256": "308b01aedddab4c6bd49cba7017d9f4256f94c36ae0fa1c81ef3b4302d5ee662",
+  "original_records": 346,
+  "valid_records": 346,
+  "missing_sentence_count": 0,
+  "missing_label_count": 0,
+  "empty_sentence_count": 0,
+  "invalid_sentence_count": 0,
+  "invalid_label_count": 0,
+  "exact_duplicate_count": 50,
+  "normalized_duplicate_group_count": 50,
+  "removed_duplicate_records": 50,
+  "conflicting_label_group_count": 0,
+  "conflicting_labels": [],
+  "distribution_before": {
+    "classes": {
+      "0": {
+        "name": "non-greeting",
+        "count": 175,
+        "percentage": 50.578034682080926
+      },
+      "1": {
+        "name": "greeting",
+        "count": 171,
+        "percentage": 49.421965317919074
+      }
+    },
+    "majority_class": 0,
+    "minority_class": 1,
+    "imbalance_ratio": 1.023391812865497
+  },
+  "distribution_after": {
+    "classes": {
+      "0": {
+        "name": "non-greeting",
+        "count": 145,
+        "percentage": 48.986486486486484
+      },
+      "1": {
+        "name": "greeting",
+        "count": 151,
+        "percentage": 51.013513513513516
+      }
+    },
+    "majority_class": 1,
+    "minority_class": 0,
+    "imbalance_ratio": 1.0413793103448277
+  },
+  "sentence_length": {
+    "min": 3,
+    "max": 68,
+    "mean": 18.239884393063583
+  },
+  "final_usable_records": 296,
+  "training_records": 236,
+  "testing_records": 60,
+  "normalized_overlap_count": 0,
+  "dataset": "greeting_dataset.csv",
+  "validation_status": "passed",
+  "warnings": [
+    "50 same-label duplicate groups",
+    "Unequal class counts before deduplication",
+    "Unequal class counts after deduplication"
+  ],
+  "errors": []
+}
