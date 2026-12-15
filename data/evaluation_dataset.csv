@@ -1,0 +1,51 @@
+text,expected_intent,category
+Hello everybody!,greeting,pure_greeting
+"Hi, good evening!",greeting,pure_greeting
+Hey there friend!,greeting,pure_greeting
+Morning folks!,greeting,pure_greeting
+Hellooo there!,greeting,pure_greeting
+Good afternoon to you!,greeting,pure_greeting
+"Hello, nice to meet you!",greeting,pure_greeting
+Hi again everyone,greeting,pure_greeting
+Greetings from Chennai!,greeting,pure_greeting
+"Hey, how are you doing?",greeting,pure_greeting
+Good morning team!,greeting,pure_greeting
+Howdy neighbour!,greeting,pure_greeting
+Heyyy 👋,greeting,pure_greeting
+Welcome back friend!,greeting,pure_greeting
+"Hi there, good morning!",greeting,pure_greeting
+How do I recover a deleted branch?,non_greeting,non_greeting
+What time does the library close today?,non_greeting,non_greeting
+Convert twelve miles to kilometres.,non_greeting,non_greeting
+Can you explain how a cache works?,non_greeting,non_greeting
+List three ways to save water.,non_greeting,non_greeting
+Why is my laptop fan so loud?,non_greeting,non_greeting
+Where can I find the meeting notes?,non_greeting,non_greeting
+Show me a Python list comprehension.,non_greeting,non_greeting
+Who wrote The Left Hand of Darkness?,non_greeting,non_greeting
+Please translate this paragraph into Tamil.,non_greeting,non_greeting
+Is it going to rain this weekend?,non_greeting,non_greeting
+How much is fifteen percent of eighty?,non_greeting,non_greeting
+Compare TCP with UDP.,non_greeting,non_greeting
+What does a database index do?,non_greeting,non_greeting
+Summarise the last two emails.,non_greeting,non_greeting
+"Hello, can you reset my password?",non_greeting,mixed_intent
+Hi! Where is my order?,non_greeting,mixed_intent
+"Good morning, what time is it?",non_greeting,mixed_intent
+Hey there! Explain recursion in Python.,non_greeting,mixed_intent
+"Hi team, please review my pull request.",non_greeting,mixed_intent
+"Good evening, how do I cancel a ticket?",non_greeting,mixed_intent
+Hello again. Tell me a joke about cats.,non_greeting,mixed_intent
+"Hey, can you help me?",non_greeting,mixed_intent
+"Hii, what's the capital of Peru?",non_greeting,mixed_intent
+"Hi there, send me the invoice.",non_greeting,mixed_intent
+Diagnose kubelet CrashLoopBackOff.,non_greeting,unfamiliar_vocabulary
+What causes QUIC handshake failures?,non_greeting,unfamiliar_vocabulary
+Explain homomorphic encryption.,non_greeting,unfamiliar_vocabulary
+How does CRISPR-Cas9 target DNA?,non_greeting,unfamiliar_vocabulary
+Troubleshoot PostgreSQL autovacuum lag.,non_greeting,unfamiliar_vocabulary
+That makes more sense now.,non_greeting,conversational
+Not quite what I meant.,non_greeting,conversational
+"Thanks, that's all for now.",non_greeting,conversational
+One more thing...,non_greeting,conversational
+Sounds good to me!,non_greeting,conversational

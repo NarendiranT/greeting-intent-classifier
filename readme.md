@@ -136,6 +136,8 @@ greeting-intent-classifier/
 ├── assets/
 │   ├── batch.png
 │   └── single.png
+├── data/
+│   └── evaluation_dataset.csv
 ├── harness/
 │   ├── __init__.py
 │   ├── app.py
@@ -143,7 +145,9 @@ greeting-intent-classifier/
 ├── models/
 │   └── greeting_pipeline.joblib
 ├── reports/
-│   └── dataset_quality.json
+│   ├── benchmark_results.json
+│   ├── dataset_quality.json
+│   └── model_evaluation.json
 ├── tests/
 │   ├── conftest.py
 │   ├── test_app.py
@@ -153,7 +157,9 @@ greeting-intent-classifier/
 │   └── test_trainer.py
 ├── .gitignore
 ├── .python-version
+├── benchmark.py
 ├── dataset_validator.py
+├── evaluate.py
 ├── greeting_dataset.csv
 ├── predictor.py
 ├── pyproject.toml
@@ -566,6 +572,64 @@ time does not measure an individual request or establish production performance.
 
 ## Model Evaluation
 
+### Independent messages
+
+Run `uv run --locked python evaluate.py` to regenerate the
+[model evaluation report](reports/model_evaluation.json) without training.
+
+The [50 manually written messages](data/evaluation_dataset.csv) were
+labeled before scoring. Only pure salutations count as greetings.
+A greeting followed by a request still needs an answer. Validation found
+zero normalized duplicates and zero matches against all 346 training CSV
+rows. Paraphrases can still overlap. This sample does not represent
+production traffic.
+
+| Category | Messages | Correct classifications |
+|---|---:|---:|
+| Pure greetings | 15 | 15 |
+| Questions and requests | 15 | 7 |
+| Mixed greetings and requests | 10 | 5 |
+| Unfamiliar terminology | 5 | 0 |
+| Conversational non-greetings | 5 | 0 |
+
+Accuracy was **54.00%**. With greeting as the positive class, precision
+was 39.47%, recall 100% and F1 56.60%. The confusion matrix was
+`[[12, 23], [0, 15]]` (actual rows, predicted columns, non-greeting first).
+The classifier labeled 23 of 35 non-greetings as greetings.
+
+### Routing trade-off
+
+Predicted intents stayed fixed across thresholds. False bypasses use
+35 actual non-greetings as the denominator. Greeting bypasses use 15
+actual greetings. Overall bypass uses all 50. Route precision uses only
+messages routed to greeting. Undefined rates are JSON `null`.
+
+| Threshold | Greeting / RAG | False bypass | Greeting bypass | Overall bypass | Route precision |
+|---|---:|---:|---:|---:|---:|
+| 0.70 | 5 / 45 | 0% | 33.33% | 10% | 100% |
+| 0.80 | 3 / 47 | 0% | 20.00% | 6% | 100% |
+| 0.85 | 3 / 47 | 0% | 20.00% | 6% | 100% |
+| 0.90 (default) | 1 / 49 | 0% | 6.67% | 2% | 100% |
+| 0.95 | 0 / 50 | 0% | 0% | 0% | Undefined |
+
+Only six messages had complete vocabulary coverage (6/6 classified
+correctly). Partial coverage yielded 20/37 correct and zero coverage
+yielded 1/7. The coverage guard routed all 44 incomplete cases to RAG.
+For example, “Explain homomorphic encryption.” scored 80.06% greeting
+with no recognized features. Even full coverage cannot guarantee meaning.
+
+The default sent 14 genuine greetings to RAG. **0.70 merits further
+testing** because it retained the most greetings among settings tied
+for fewest false bypasses. All five bypasses were correct, but only
+35 non-greetings were tested. Validate on fresh messages before changing
+the default. This sweep does not establish a safe operating threshold.
+
+### Original held-out split
+
+These results come from the training CSV. The independent sample has a
+different class mix and purpose, so the scores cannot establish improvement
+or regression between model versions.
+
 The training script reports metrics on the held-out test set:
 
 - Training and testing sample counts
@@ -591,6 +655,27 @@ non-greeting, greeting order) is `[[23, 6], [2, 29]]`.
 
 These values come from a small dataset and a single split.
 They are not a guarantee of production performance.
+
+## Performance Benchmark
+
+Run `uv run --locked python benchmark.py` to regenerate the
+[local benchmark report](reports/benchmark_results.json). External timing
+covers complete public prediction calls, including validation and result
+creation. Model initialization took 0.620 ms separately. The benchmark
+cycles through the evaluation messages, with 20 warm-ups then 200 single
+calls and 3 warm-ups then 20 measured calls per batch size.
+
+| Messages per call | Mean ms | Median ms | P95 ms | Mean ms/message | Messages/s |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.0811 | 0.0791 | 0.0935 | 0.0811 | 12,327 |
+| 10 | 0.1367 | 0.1357 | 0.1491 | 0.0137 | 73,170 |
+| 50 | 0.3700 | 0.3695 | 0.3819 | 0.0074 | 135,132 |
+
+Median and nearest-rank P95 measure entire calls. Mean cost per message
+is amortized. Throughput divides total messages by total measured time.
+This short sequential run used Python 3.12.7 on arm64 macOS. Hardware,
+software, message lengths and system load affect results. Production
+concurrency, networking and retrieval were outside the measurement.
 
 ## Limitations
 
