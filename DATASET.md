@@ -4,6 +4,13 @@
 the fitted artifact, reports containing examples or an image bundling the
 model until the organization clears distribution and human review is complete.
 
+## Human review pending
+
+Review the [1,000 training records](greeting_dataset.csv) and
+[100 frozen challenge records](data/evaluation_dataset.csv) for label
+accuracy, sensitive details and possible third-party content. Record
+findings separately so the evaluated challenge set remains unchanged.
+
 ## Origin and intended use
 
 On 15 December 2026, Narendiran Thirunavukkarasu specified the task, class
@@ -71,11 +78,20 @@ addresses customer output rights, similarity and restrictions on competing
 models. The organization's specific contract and authority to sublicense
 have not been verified. Check those terms and the applicable
 [sharing policy](https://openai.com/policies/sharing-publication-policy/)
-before release. The maintainer selected [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-for both datasets and MIT for the model as intended future terms. No public
-grant for these materials is made here. Confirm the rights holder and
-attribution, document changes and supply license links before release.
-The root [MIT license](LICENSE) continues to cover project source code.
+before release.
+
+| Material | License | Status |
+|---|---|---|
+| Original project source code | [MIT](LICENSE) | In effect |
+| Replacement training CSV | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Intended only |
+| Frozen evaluation CSV | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | Intended only |
+| Replacement Joblib model | MIT | Intended only |
+
+The maintainer explicitly selected attribution for both datasets during
+Task 12A. No public license is granted here for the data or model.
+Review the applicable organizational agreement, confirm redistribution
+authority and attribution details, and complete human review before release.
+Public availability alone does not establish permission to redistribute.
 Third-party software keeps its own terms.
 
 The old CSV contained some internet-sourced sentences with unresolved

@@ -460,10 +460,10 @@ If startup fails, check `docker info`, port availability and
 
 **Validation scope.** Both image manifests advertise Linux ARM64 and AMD64.
 Locked wheel-only dependency resolution succeeded for both targets.
-The [GitHub-hosted Docker job for commit 7cee53d](https://github.com/NarendiranT/greeting-intent-classifier/actions/runs/49545589568/job/152545903933)
+The [GitHub-hosted Docker job for commit e40d85b](https://github.com/NarendiranT/greeting-intent-classifier/actions/runs/49557521760/job/152588005670)
 passed the build, health, non-root, CLI and model checksum checks on its
-runner. That run predates the logging changes and covers only the runner
-architecture. Docker was unavailable on the local ARM64 Mac. The inspect
+runner with the replacement model. Only the runner architecture was tested.
+Docker was unavailable on the local ARM64 Mac. The inspect
 command above reports image size and architecture after a local build.
 
 ## Logging and Error Handling
@@ -734,6 +734,8 @@ written in the same AI session, so shared phrasing and style remain possible.
 | Greeting F1 | 55.10% | 85.25% |
 | False positives among 70 non-greetings | 41 (58.57%) | 5 (7.14%) |
 | Confusion matrix | [[29, 41], [3, 27]] | [[65, 5], [4, 26]] |
+| Genuine greeting bypasses at 0.90 | 0/30 (0%) | 9/30 (30%) |
+| Incorrect greeting bypasses at 0.90 | 0/70 | 0/70 |
 | Mean vocabulary coverage | 50.85% | 79.54% |
 | Complete / partial / unknown | 3 / 92 / 5 | 37 / 63 / 0 |
 | Vocabulary size | 427 | 1,233 |
