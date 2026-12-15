@@ -3,6 +3,8 @@ name = "greeting-intent-classifier"
 version = "0.1.0"
 description = "Leakage-safe scikit-learn pipeline that classifies short text as a greeting or a non-greeting."
 readme = "readme.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 authors = [
     { name = "Narendiran Thirunavukkarasu", email = "narendiran1510@gmail.com" },

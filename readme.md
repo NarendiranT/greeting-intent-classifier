@@ -7,6 +7,8 @@
 
 [![CI](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml)
 
+[![Source code license: MIT](https://img.shields.io/badge/Source%20code-MIT-yellow.svg)](LICENSE)
+
 **Lightweight Machine Learning for Conversational AI**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -165,6 +167,7 @@ greeting-intent-classifier/
 ├── .gitignore
 ├── .python-version
 ├── Dockerfile
+├── LICENSE
 ├── benchmark.py
 ├── docker-compose.yaml
 ├── dataset_validator.py
@@ -700,7 +703,7 @@ time does not measure an individual request or establish production performance.
 Run `uv run --locked python evaluate.py` to regenerate the
 [model evaluation report](reports/model_evaluation.json) without training.
 
-The [50 manually written messages](data/evaluation_dataset.csv) were
+The [50 AI-assisted evaluation messages](data/evaluation_dataset.csv) were
 labeled before scoring. Only pure salutations count as greetings.
 A greeting followed by a request still needs an answer. Validation found
 zero normalized duplicates and zero matches against all 346 training CSV
@@ -812,6 +815,49 @@ concurrency, networking and retrieval were outside the measurement.
   greetings.
 - Mixed greeting and question messages require
   additional evaluation.
+
+## License
+
+Copyright (c) 2026 Narendiran Thirunavukkarasu
+
+The [MIT License](LICENSE) covers the project's original source code.
+You may use, modify, distribute, sublicense and sell copies of that code.
+Include the copyright and permission notices in all copies or substantial
+portions, including copies distributed in containers. The software comes
+without warranty.
+
+This grant excludes datasets, the trained model, documentation, generated
+reports, images and third-party materials. Their reuse terms are separate.
+
+### Data and model provenance
+
+- **Training data.** [The original CSV](greeting_dataset.csv) entered Git as
+  `traingingdata.csv` in `dd15155` and was renamed without changes in
+  `47401c6`. The maintainer compiled the CSV using some sentences from
+  freely accessible internet sources. The specific sources, licenses,
+  required credits and redistribution permissions remain unverified.
+  You can train on your own appropriately licensed data using the schema above.
+- **Evaluation data.** The [50 evaluation cases](data/evaluation_dataset.csv)
+  were drafted with AI assistance for this project and labeled before
+  scoring (`7b5d828`). No separate reuse terms have been confirmed.
+- **Model.** [The trainer](trainer.py) saves a fitted CountVectorizer and
+  LogisticRegression pipeline in [Joblib format](models/greeting_pipeline.joblib).
+  Licensing the training code does not settle rights to distribute the
+  weights and learned vocabulary. The artifact's license and redistribution
+  rights remain unverified. Only load trusted Joblib files.
+
+Confirm the data and model rights before promoting or redistributing the
+full repository or the Docker image that bundles the model. Check reports
+that reproduce example messages, documentation and visual assets separately.
+
+### Third-party software
+
+Dependencies retain their own licenses. Preserve applicable copyright
+notices, license texts and disclaimers, including any required Apache
+NOTICE material. Before distributing an image, review the actual Linux
+wheels and [Python base image](https://github.com/docker-library/docs/tree/master/python#license)
+for additional notices, source availability and relinking obligations.
+Scientific wheels can bundle native libraries with separate terms.
 
 ## Author
 
