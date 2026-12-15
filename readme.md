@@ -144,6 +144,13 @@ greeting-intent-classifier/
 │   └── greeting_pipeline.joblib
 ├── reports/
 │   └── dataset_quality.json
+├── tests/
+│   ├── conftest.py
+│   ├── test_app.py
+│   ├── test_cli.py
+│   ├── test_dataset_validator.py
+│   ├── test_predictor.py
+│   └── test_trainer.py
 ├── .gitignore
 ├── .python-version
 ├── dataset_validator.py
@@ -291,6 +298,29 @@ uv run --locked ruff format --check .
 
 In an activated pip development environment, omit `uv run --locked`.
 Use `ruff format .` to apply formatting.
+
+## Testing
+
+Run from the repository root. The core suite uses synthetic data and
+temporary model files to check validation, training, serialization,
+prediction, routing and CLI output. Two optional Streamlit AppTest
+checks use the trusted repository model for startup and single prediction.
+
+```bash
+# Core suite (UI checks skip when Streamlit is absent)
+uv run --locked pytest -q
+
+# Full suite including Streamlit
+uv run --locked --extra inference pytest -q
+
+# Statement coverage and local HTML report
+uv run --locked --extra inference pytest --cov=dataset_validator --cov=trainer --cov=predictor --cov=schemas --cov=harness --cov-report=term-missing --cov-report=html
+```
+
+The initial Python 3.12 run passed 18 core cases and skipped 2 UI cases
+without Streamlit. With the inference extra, all 20 passed and overall
+statement coverage was 73%. Open `htmlcov/index.html` for uncovered lines.
+Coverage is informational and has no enforced minimum.
 
 ## Dataset quality
 
