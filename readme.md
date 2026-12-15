@@ -119,6 +119,14 @@ uv run --locked --extra inference streamlit run harness/app.py
 Open the local URL printed by Streamlit. For pip, Docker Compose and
 troubleshooting, see [Getting started](docs/getting-started.md).
 
+## GitHub Packages
+
+The planned image is `ghcr.io/narendirant/greeting-intent-classifier`.
+Publication and platform verification are pending. Use the
+[local Compose build](docs/getting-started.md#docker-and-docker-compose)
+for authorized experiments. See [registry instructions](docs/getting-started.md#github-packages)
+and [publication controls](docs/releasing.md#container-delivery) for future releases.
+
 ## Usage examples
 
 ### Compare two routes in Python

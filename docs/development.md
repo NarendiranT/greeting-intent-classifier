@@ -7,8 +7,10 @@
 ```text
 greeting-intent-classifier/
 ├── .github/
+│   ├── cd/
 │   └── workflows/
-│       └── ci.yml
+│       ├── ci.yml
+│       └── publish.yml
 ├── .streamlit/
 │   └── config.toml
 ├── assets/
@@ -186,6 +188,14 @@ use **Run workflow**, select a branch and confirm to start a manual run.
 
 Docker checks cover only the runner architecture. CI does not publish
 images, deploy the application, retrain the model or run benchmarks.
+
+## Container delivery
+
+[CI](../.github/workflows/ci.yml) tests changes on pushes and pull requests.
+[CD](../.github/workflows/publish.yml) validates published stable releases
+against successful CI and tests the tagged Dockerfile on both target platforms.
+Only an approved manual run may write to GHCR. See the
+[release guide](releasing.md#container-delivery) for authorization and rollback.
 
 ## Container build
 

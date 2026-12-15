@@ -1,5 +1,6 @@
 # Deny by default, including VCS, virtualenvs, caches, secrets and training data.
 **
+!LICENSE
 !pyproject.toml
 !uv.lock
 !logging_config.py

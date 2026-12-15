@@ -172,3 +172,38 @@ For model errors, verify provenance, path and read permissions before retrying.
 If startup fails, check `docker info`, port availability and
 `docker compose logs --tail=100 greeting-classifier`. Confirm that
 `models/greeting_pipeline.joblib` is present and trusted before rebuilding.
+
+## GitHub Packages
+
+**Future usage only.** Use the local Compose instructions above until the
+maintainer confirms clearance, publication, visibility and platform support.
+The existing v0.1.0 Dockerfile omits the source license notice. These examples
+assume a later approved 0.1.1 image. Substitute the actual published version.
+
+For a private package, authorized readers must first sign in to GHCR with
+their approved package-read credentials using `docker login ghcr.io`.
+Never put credentials in the Dockerfile or shell history. Public pulls
+normally need no login. The workflow uses its own short-lived GitHub token.
+
+```bash
+image=ghcr.io/narendirant/greeting-intent-classifier:0.1.1
+docker buildx imagetools inspect "$image"
+docker pull "$image"
+docker run --rm -p 127.0.0.1:8501:8501 "$image"
+```
+
+Open [localhost](http://localhost:8501). Stop the server with Ctrl+C before
+reusing the same port. To enable diagnostics or run the CLI directly, use
+the same shell and image variable.
+
+```bash
+docker run --rm -e LOG_LEVEL=DEBUG -p 127.0.0.1:8501:8501 "$image"
+docker run --rm "$image" python -m harness.cli --text "Hello" --json
+docker run --rm "$image" python -m harness.cli --batch "Hello" "Explain Docker" "Hi, explain RAG" --json
+```
+
+For a manifest mismatch, compare `docker info` with the platforms from
+`imagetools inspect`. Use Linux containers and a matching architecture.
+An execution format error can indicate missing emulation. A denied pull
+can indicate a missing package or insufficient access. Confirm the tag and
+visibility with the owner before retrying.

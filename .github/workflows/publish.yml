@@ -1,0 +1,113 @@
+name: Publish Container Image
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published stable release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+      publish:
+        description: Authorize publication after redistribution clearance
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/narendirant/greeting-intent-classifier
+  SOURCE: https://github.com/NarendiranT/greeting-intent-classifier
+  TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+  DOCKER_BUILD_RECORD_UPLOAD: 'false'
+  DOCKER_BUILD_SUMMARY: 'false'
+
+jobs:
+  resolve:
+    if: >-
+      github.repository == 'NarendiranT/greeting-intent-classifier' &&
+      (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.release.outputs.sha }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/cd/release.py
+
+  validate:
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SHA: ${{ needs.resolve.outputs.sha }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - run: echo "CREATED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+      - uses: ./.github/cd
+
+  publish:
+    needs: [resolve, validate]
+    if: >-
+      success() && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && inputs.publish == true &&
+      vars.GHCR_PUBLISH_ENABLED == 'true'
+    environment: ghcr-publish
+    concurrency:
+      group: ghcr-stable-aliases
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      SHA: ${{ needs.resolve.outputs.sha }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Confirm approval and tag after environment review
+        env:
+          ENABLED: ${{ vars.GHCR_PUBLISH_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$ENABLED" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)" = "$SHA"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq 'select(.published_at and (.draft == false) and (.prerelease == false)) | .tag_name' | grep -Fx "$TAG"
+          echo "CREATED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+      # A new runner gets no private image artifact. Test its exact archive before login.
+      - uses: ./.github/cd
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish validated index and verify digests
+        run: python3 .github/cd/publish.py
+      - name: Check GitHub Packages repository association
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          linked=$(gh api users/NarendiranT/packages/container/greeting-intent-classifier --jq '.repository.full_name')
+          test "$linked" = "$GITHUB_REPOSITORY" || { echo "::error::Check the package repository link in GitHub Packages"; exit 1; }

@@ -1,0 +1,53 @@
+name: Validate release image
+description: Build a local OCI index and test both variants without registry writes
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.SHA }}
+        path: release
+        persist-credentials: false
+    - name: Verify tagged files and install the runner-only OCI transport
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git -C release rev-parse HEAD)" = "$SHA"
+        PYTHONPATH=.github/cd python3 -c 'import os, pathlib, release; print(release.verify(pathlib.Path("release"), os.environ["VERSION"]))'
+        if ! command -v skopeo >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends skopeo
+        fi
+    - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      with:
+        platforms: arm64
+        cache-image: false
+    - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+    - name: Build both variants into one local archive
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        context: ./release
+        platforms: linux/amd64,linux/arm64
+        push: false
+        github-token: ''
+        provenance: false
+        sbom: false
+        outputs: type=oci,dest=${{ runner.temp }}/image.tar
+        tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+        labels: |
+          org.opencontainers.image.title=Greeting Intent Classifier
+          org.opencontainers.image.description=Local greeting classification and routing recommendations
+          org.opencontainers.image.source=${{ env.SOURCE }}
+          org.opencontainers.image.version=${{ env.VERSION }}
+          org.opencontainers.image.revision=${{ env.SHA }}
+          org.opencontainers.image.created=${{ env.CREATED }}
+    - name: Load and smoke-test each platform
+      shell: bash
+      run: |
+        set -euo pipefail
+        PYTHONPATH=.github/cd python3 -c 'import os, publish; publish.check_index(publish.raw("oci-archive:" + os.environ["RUNNER_TEMP"] + "/image.tar"))'
+        for arch in amd64 arm64; do
+          skopeo --override-os linux --override-arch "$arch" copy \
+            "oci-archive:$RUNNER_TEMP/image.tar" "docker-daemon:local/test:$arch"
+          bash .github/cd/smoke.sh "$arch" "local/test:$arch"
+        done

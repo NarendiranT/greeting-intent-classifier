@@ -5,6 +5,12 @@ and [Semantic Versioning](https://semver.org/). See the [release guide](docs/rel
 
 ## [Unreleased]
 
+### Added
+
+- Validate stable release commits and both container architectures before
+  explicitly approved GHCR publication. Keep uploads disabled by default.
+- Include the source-code MIT notice in the runtime image.
+
 ## [0.1.0]
 
 Initial experimental release candidate. Publication and human review are pending.
