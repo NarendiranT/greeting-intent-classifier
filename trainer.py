@@ -164,9 +164,7 @@ def print_results(
 ) -> None:
     """Print sample counts, class distribution and evaluation metrics."""
     labels = sorted(CLASS_NAMES)
-    label_order = ", ".join(
-        f"{label} ({CLASS_NAMES[label]})" for label in labels
-    )
+    label_order = ", ".join(f"{label} ({CLASS_NAMES[label]})" for label in labels)
 
     print(f"Training samples: {len(y_train)}")
     print(f"Testing samples:  {len(y_test)}")

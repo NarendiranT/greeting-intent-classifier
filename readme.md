@@ -178,12 +178,13 @@ already installed (`uv python install 3.12`).
 git clone https://github.com/NarendiranT/greeting-intent-classifier.git
 cd greeting-intent-classifier
 uv sync --locked
-uv run python trainer.py
+uv run --locked python trainer.py
 ```
 
 `uv sync --locked` installs the locked runtime dependencies and the `dev`
 group (pytest, pytest-cov, and Ruff). It fails if `uv.lock` is out of date.
-Use `uv sync --locked --no-dev` for a runtime-only environment.
+For runtime only, use `uv sync --locked --no-dev` and run training with
+`uv run --locked --no-dev python trainer.py`.
 
 The script reads `greeting_dataset.csv` from the same directory as
 `trainer.py`, so it can be run from any working directory.
@@ -196,12 +197,13 @@ created if needed):
 
 ### Alternative installation using pip
 
-`requirements.txt` is exported from `uv.lock`. Do not edit it by hand.
+From the cloned repository root, create a fresh environment with Python
+3.12. Choose one export. Both include hashes generated from `uv.lock`.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 python trainer.py
 ```
 
@@ -219,10 +221,11 @@ For Windows (PowerShell):
 .venv\Scripts\Activate.ps1
 ```
 
-A complete development environment, including the runtime packages, is:
+For development, replace the runtime install command with the following
+command. This export includes all runtime dependencies.
 
 ```bash
-pip install -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements-dev.txt
 ```
 
 `requirements-dev.txt` is also generated. Do not edit it by hand.
@@ -240,59 +243,34 @@ pip install -r requirements-dev.txt
 This layout is not installed as a Python package (`tool.uv.package = false`).
 Scripts stay at the repository root.
 
-Add or remove a runtime dependency, then refresh the lockfile and exports:
+Use `uv add <name>` or `uv remove <name>` for runtime dependencies.
+For development tools, use `uv add --dev <name>` or
+`uv remove --dev <name>`. These commands update `pyproject.toml` and
+`uv.lock`. If you edit `pyproject.toml` directly, run `uv lock` afterward.
+
+To upgrade within the declared constraints, use
+`uv lock --upgrade-package <name>` for one package or `uv lock --upgrade`
+for all packages. After any lockfile change, regenerate both pip exports
+and sync the development environment.
 
 ```bash
-uv add pandas
-uv remove pandas
-uv lock
+uv lock --check
 uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
 uv export --locked --group dev --no-emit-project --format requirements-txt --output-file requirements-dev.txt
+uv sync --locked
 ```
 
-Development tools use the `dev` group:
+### Code quality
+
+Run both checks from the repository root.
 
 ```bash
-uv add --dev pytest
-uv remove --dev pytest
-uv lock --upgrade
+uv run --locked ruff check .
+uv run --locked ruff format --check .
 ```
 
-`uv lock --upgrade` refreshes every locked package inside the constraints
-in `pyproject.toml`. Upgrade one package with `uv lock --upgrade-package <name>`.
-
-Run Ruff from the synced environment:
-
-```bash
-uv run ruff check .
-```
-
-`uv run ruff format` can rewrite Python layout. It is available, but the
-current sources are not formatted with it, so formatting is not part of
-the required check.
-
-Future automated tests can be run with `uv run pytest`. No test suite is
-included yet. Coverage reporting is available through pytest-cov once
-tests exist.
-
-Optional extras are not installed by `uv sync` unless requested with
-`--extra`. The Streamlit inference harness should be added later as an
-`inference` extra and must not be added until that task requires it.
-The same project file can later grow more dependency groups for CI,
-a CLI, or Docker without changing the training script. Docker and GitHub
-Actions can install from `uv sync --locked` or from `requirements.txt`;
-those workflows are not included yet.
-
-The script reads `greeting_dataset.csv` from the same
-directory as `trainer.py`, so it can be run from any
-working directory, for example
-`python /path/to/greeting-intent-classifier/trainer.py`.
-
-The script prints sample counts, class distribution and
-evaluation metrics, then generates a single artifact
-(the `models/` directory is created if needed):
-
-- `models/greeting_pipeline.joblib`
+In an activated pip development environment, omit `uv run --locked`.
+Use `ruff format .` to apply formatting.
 
 ## Model Inference
 
@@ -307,10 +285,7 @@ import joblib
 model_path = Path("models/greeting_pipeline.joblib")
 pipeline = joblib.load(model_path)
 
-messages = [
-    "Hello, good morning!",
-    "What is Docker?"
-]
+messages = ["Hello, good morning!", "What is Docker?"]
 
 predictions = pipeline.predict(messages)
 probabilities = pipeline.predict_proba(messages)
