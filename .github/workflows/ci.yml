@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Check lockfile and install dependencies
+        run: |
+          uv lock --check
+          uv sync --locked --extra inference
+          uv run --locked --extra inference python -c "from streamlit.testing.v1 import AppTest"
+
+      - name: Lint
+        run: uv run --locked --extra inference ruff check .
+
+      - name: Check formatting
+        run: uv run --locked --extra inference ruff format --check .
+
+      - name: Run tests with coverage
+        run: |
+          uv run --locked --extra inference pytest -q \
+            --cov=dataset_validator --cov=trainer --cov=predictor \
+            --cov=schemas --cov=harness --cov-report=term-missing \
+            --cov-report=xml:coverage.xml --cov-report=html:htmlcov
+
+      - name: Upload available coverage reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pytest-coverage
+          path: |
+            coverage.xml
+            htmlcov/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Docker and Compose
+        run: |
+          docker version
+          docker compose version
+          docker compose config --quiet
+
+      - name: Build and start the service
+        run: |
+          docker compose build
+          docker image inspect "$(docker compose config --images)" --format '{{.Architecture}} {{.Size}} bytes'
+          docker compose up -d --wait --wait-timeout 90
+          docker compose ps
+
+      - name: Check server health, non-root user and bundled model
+        run: |
+          endpoint=$(docker compose port greeting-classifier 8501)
+          status=$(curl --fail --silent --show-error --max-time 5 "http://$endpoint/_stcore/health")
+          test "$status" = ok
+          uid=$(docker compose exec -T greeting-classifier id -u)
+          test "$uid" -gt 0
+          echo "Container UID $uid"
+          model=models/greeting_pipeline.joblib
+          expected=$(sha256sum "$model")
+          bundled=$(docker compose exec -T greeting-classifier sha256sum "$model")
+          test "$expected" = "$bundled"
+          echo "Verified $expected"
+
+      - name: Check single and batch inference
+        run: |
+          docker compose exec -T greeting-classifier python -m harness.cli \
+            --text "Hello" --json > "$RUNNER_TEMP/single.json"
+          docker compose exec -T greeting-classifier python -m harness.cli \
+            --batch "Hello" "Explain Docker" "Hi, explain RAG" --json > "$RUNNER_TEMP/batch.json"
+          python3 - <<'PY'
+          import json
+          import math
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"])
+          single = json.loads((directory / "single.json").read_text())
+          batch = json.loads((directory / "batch.json").read_text())
+          assert single["text"] == "Hello"
+          assert [r["text"] for r in batch] == ["Hello", "Explain Docker", "Hi, explain RAG"]
+          for result in [single, *batch]:
+              assert result["intent"] in ("greeting", "non_greeting")
+              assert result["predicted_label"] in (0, 1)
+              assert result["recommended_route"] in ("greeting", "rag")
+              assert result["routing_reason"]
+              for key in ("confidence", "greeting_probability", "non_greeting_probability", "vocabulary_coverage"):
+                  assert 0 <= result[key] <= 1, key
+              assert math.isclose(result["greeting_probability"] + result["non_greeting_probability"], 1.0)
+          PY
+
+      - name: Show failure diagnostics
+        if: failure()
+        run: |
+          docker compose ps -a || true
+          docker compose logs --no-color || true
+
+      - name: Remove the Compose application
+        if: always()
+        run: docker compose down

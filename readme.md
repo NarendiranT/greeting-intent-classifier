@@ -5,6 +5,8 @@
 
 # Greeting Intent Classifier
 
+[![CI](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml)
+
 **Lightweight Machine Learning for Conversational AI**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -131,6 +133,9 @@ are not included in this repository.
 
 ```text
 greeting-intent-classifier/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── .streamlit/
 │   └── config.toml
 ├── assets/
@@ -160,7 +165,7 @@ greeting-intent-classifier/
 ├── .python-version
 ├── Dockerfile
 ├── benchmark.py
-├── compose.yaml
+├── docker-compose.yaml
 ├── dataset_validator.py
 ├── evaluate.py
 ├── greeting_dataset.csv
@@ -330,6 +335,31 @@ The initial Python 3.12 run passed 18 core cases and skipped 2 UI cases
 without Streamlit. With the inference extra, all 20 passed and overall
 statement coverage was 73%. Open `htmlcov/index.html` for uncovered lines.
 Coverage is informational and has no enforced minimum.
+
+## Continuous Integration
+
+The [CI workflow](.github/workflows/ci.yml) runs two independent Ubuntu jobs
+on pushes to `main`, pull requests targeting `main` and manual runs.
+A newer run cancels an older run for the same branch or pull request.
+
+- **quality** checks `uv.lock`, installs locked development and inference
+  dependencies on Python 3.12, checks Ruff lint and formatting, and runs
+  pytest including Streamlit AppTest. UV caches dependencies using
+  `uv.lock`. Coverage is informational.
+- **docker** validates [Compose](docker-compose.yaml), builds the image,
+  reports its size and waits up to 90 seconds for health. It checks the
+  published Streamlit endpoint, non-root UID, bundled model checksum and
+  single and batch CLI JSON. It prints diagnostics on failure and always
+  attempts to remove the Compose application.
+
+Open [Actions → CI](https://github.com/NarendiranT/greeting-intent-classifier/actions/workflows/ci.yml)
+and select a run to inspect job logs. Under **Artifacts**, download
+`pytest-coverage` for the XML and HTML reports when available. Reports
+expire after seven days. Once the workflow is on the default branch,
+use **Run workflow**, select a branch and confirm to start a manual run.
+
+Docker checks cover only the runner architecture. CI does not publish
+images, deploy the application, retrain the model or run benchmarks.
 
 ## Dataset quality
 
