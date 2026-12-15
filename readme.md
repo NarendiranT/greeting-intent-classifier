@@ -139,10 +139,12 @@ greeting-intent-classifier/
 ├── .python-version
 ├── dataset_validator.py
 ├── greeting_dataset.csv
+├── predictor.py
 ├── pyproject.toml
 ├── readme.md
 ├── requirements.txt
 ├── requirements-dev.txt
+├── schemas.py
 ├── trainer.py
 └── uv.lock
 ```
@@ -325,50 +327,110 @@ key stops training before the pipeline is fitted.
 
 ## Model Inference
 
-The artifact is the complete fitted pipeline, so it accepts
-raw text directly. No separate vectorizer is needed.
+Run this example from the repository root in the synced environment.
+The checked-in model is ready to load without training.
 
 ```python
-from pathlib import Path
+import json
 
-import joblib
+from predictor import GreetingClassifier
 
-model_path = Path("models/greeting_pipeline.joblib")
-pipeline = joblib.load(model_path)
+classifier = GreetingClassifier(greeting_threshold=0.90)
+result = classifier.predict("Hello")
+print(json.dumps(result.to_dict(), indent=2))
 
-messages = ["Hello, good morning!", "What is Docker?"]
-
-predictions = pipeline.predict(messages)
-probabilities = pipeline.predict_proba(messages)
-
-for message, prediction, scores in zip(messages, predictions, probabilities):
-    print(f"{message}: {prediction} {scores}")
+results = classifier.predict_batch(["Hello", "Good morning", "Explain Docker"])
+for item in results:
+    print(item.text, item.intent, item.recommended_route, item.routing_reason)
 ```
 
-Labels: `0` = non-greeting, `1` = greeting.
-`predict_proba()` columns follow `pipeline.classes_`
-(`[0, 1]`).
+The single prediction produced this `PredictionResult` after conversion
+to JSON. Timing varies between calls.
 
-Predictions use the label encoding defined in
-the training dataset.
+```json
+{
+  "text": "Hello",
+  "predicted_label": 1,
+  "intent": "greeting",
+  "confidence": 0.8848712672037097,
+  "greeting_probability": 0.8848712672037097,
+  "non_greeting_probability": 0.11512873279629032,
+  "greeting_threshold": 0.9,
+  "is_low_confidence": true,
+  "is_out_of_vocabulary": false,
+  "vocabulary_coverage": 1.0,
+  "recommended_route": "rag",
+  "routing_reason": "low_greeting_probability",
+  "inference_latency_ms": 0.235292
+}
+```
 
-Only load trusted serialized model artifacts.
-Load them with scikit-learn 1.6.1, the version that serialized
-`models/greeting_pipeline.joblib`. A different scikit-learn release
-is not a supported loader for that artifact.
+### Loading and input limits
 
-## Illustrative Use Cases
+**Only load trusted Joblib files.** Deserialization can execute arbitrary
+code before compatibility checks run. Keep paths in application configuration
+and never accept them from prediction requests. For a custom artifact use
+`GreetingClassifier(model_path="/srv/models/greeting_pipeline.joblib")`.
+Use the pinned scikit-learn 1.6.1 environment.
 
-| Input | Intended Classification |
-|---|---|
-| Hello | Greeting |
-| Good morning | Greeting |
-| Hey there | Greeting |
-| Explain machine learning | Non-greeting |
-| What is Docker? | Non-greeting |
+Importing the module performs no model I/O. Each instance loads
+`models/greeting_pipeline.joblib` once relative to `predictor.py` and
+reuses its fitted vectorizer and classifier. Missing or unreadable files
+raise OS errors. Corrupt or incompatible models raise validation errors.
+Inference failures raise `RuntimeError` with the original cause. No failure
+triggers retraining. A consuming application should define a fallback,
+such as forwarding the request to its normal RAG flow.
 
-These examples illustrate expected behavior,
-not verified model predictions.
+The constructor accepts `max_input_length=10000` characters per message
+and `max_batch_size=1000` messages as configurable engineering defaults.
+Supply nonblank strings and a nonempty sequence for batches. A bare
+string is invalid as a batch. Type errors raise `TypeError` and invalid
+sizes or blank messages raise `ValueError`. The entire batch is checked
+before inference. Original text and order are preserved without truncation.
+
+### Confidence and routing
+
+Label 1 means `greeting` and 0 means `non_greeting`. The fitted
+`classes_` determines probability column order. Confidence is the predicted
+class probability. Either class can have low confidence when this value
+falls below the threshold. The threshold accepts finite numbers from
+0.5 through 1.0. The default 0.90 is a conservative starting point.
+Calibration and threshold optimization remain future work.
+
+Coverage counts occurrences of known features divided by all occurrences
+from the fitted CountVectorizer analyzer, including repeats. For example,
+`Hello Hello xyzabc123` had coverage 2/3 despite greeting probability
+0.9364. No analyzed features gives zero coverage. Partial coverage alone
+does not establish intent.
+
+The first matching rule determines the recommendation. Routing uses full
+precision and leaves the model prediction unchanged.
+
+| Condition | Route | Reason |
+|---|---|---|
+| No recognized features | rag | `unknown_vocabulary` |
+| Some features unknown | rag | `partial_vocabulary_coverage` |
+| Predicted label 0 | rag | `predicted_non_greeting` |
+| Greeting probability below threshold | rag | `low_greeting_probability` |
+| Fully covered greeting at or above threshold | greeting | `high_confidence_greeting` |
+
+Complete coverage can send genuine greetings to RAG and cannot prevent
+all false positives. This module only recommends a route.
+
+The timer covers feature transformation, prediction, probability estimation,
+coverage and routing. Loading and input checks are excluded. Each batch
+result reports total batch time divided by batch size. This amortized
+time does not measure an individual request or establish production performance.
+
+### Observed predictions
+
+| Input | Model intent | Greeting probability | Coverage | Route |
+|---|---|---:|---:|---|
+| Hello | greeting | 0.8849 | 100% | rag |
+| Good morning | greeting | 0.8832 | 100% | rag |
+| Explain Docker | greeting | 0.8006 | 0% | rag |
+| Hello, what is Python? | non_greeting | 0.4173 | 75% | rag |
+| Hello, good morning! | greeting | 0.9354 | 100% | greeting |
 
 ## Model Evaluation
 
