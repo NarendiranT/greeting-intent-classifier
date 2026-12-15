@@ -1,0 +1,7 @@
+services:
+  greeting-classifier:
+    build: .
+    image: greeting-intent-classifier:local
+    ports:
+      - "127.0.0.1:${GREETING_PORT:-8501}:8501"
+    restart: unless-stopped

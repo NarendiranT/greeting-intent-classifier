@@ -155,9 +155,12 @@ greeting-intent-classifier/
 │   ├── test_dataset_validator.py
 │   ├── test_predictor.py
 │   └── test_trainer.py
+├── .dockerignore
 ├── .gitignore
 ├── .python-version
+├── Dockerfile
 ├── benchmark.py
+├── compose.yaml
 ├── dataset_validator.py
 ├── evaluate.py
 ├── greeting_dataset.csv
@@ -372,6 +375,63 @@ differences are visible. Training uses the observed distribution unchanged.
 The stratified split produced 236 training and 60 testing rows. The
 intersection of their normalized sentence sets was empty. Any shared
 key stops training before the pipeline is fitted.
+
+## Docker and Docker Compose
+
+Use Docker Engine with BuildKit and the Compose plugin, or Docker Desktop
+with Linux containers. Run from the repository root. The image bundles
+the trusted pretrained pipeline and dataset quality report. No training,
+host Python environment or repository mount is required.
+
+```bash
+docker compose config
+docker compose up --build -d
+docker compose ps
+docker compose logs -f greeting-classifier
+```
+
+Open [localhost:8501](http://localhost:8501). Press Ctrl+C to leave the log
+stream. If port 8501 is busy, use `GREETING_PORT=8510 docker compose up --build -d`
+and open [localhost:8510](http://localhost:8510). Only the host port changes.
+
+The server runs as the unprivileged `classifier` user with a writable home
+and root-owned application files. Compose publishes only on loopback.
+Streamlit runs headless with file watching and usage telemetry disabled.
+The health check expects HTTP 200 and `ok` from `/_stcore/health` on
+container port 8501. Check model inference separately with the CLI.
+
+```bash
+docker compose exec -T greeting-classifier python -m harness.cli --text "Hello" --json
+docker compose exec -T greeting-classifier python -m harness.cli --batch "Hello" "Explain Docker" "Hi, explain RAG" --json
+docker compose exec -T greeting-classifier id
+docker image inspect greeting-intent-classifier:local --format '{{.Os}}/{{.Architecture}} {{.Size}} bytes'
+docker compose down
+```
+
+To run without Compose, stop the Compose service first.
+
+```bash
+docker build -t greeting-intent-classifier:local .
+docker run --rm -p 127.0.0.1:8501:8501 greeting-intent-classifier:local
+```
+
+Both stages use `python:3.12-slim`. The builder uses UV 0.13.15 to sync
+the locked runtime and inference extra from binary wheels into `/app/.venv`.
+BuildKit caches downloads separately. Code-only edits can reuse the
+dependency layer. The runtime copies the environment, inference modules,
+model and quality report. UV, development packages and training inputs
+stay out of the final stage. Startup runs Python directly.
+
+If startup fails, check `docker info`, port availability and
+`docker compose logs --tail=100 greeting-classifier`. Confirm that
+`models/greeting_pipeline.joblib` is present and trusted before rebuilding.
+
+**Validation scope.** Both image manifests advertise Linux ARM64 and AMD64.
+Locked wheel-only dependency resolution succeeded for both targets.
+No Docker daemon was available on the ARM64 macOS validation host.
+Neither Linux image was built or run, so local image size, container health
+timing and layer reuse remain unmeasured. The inspect command above reports
+architecture and size after a successful build. This setup targets local use.
 
 ## Interactive inference
 

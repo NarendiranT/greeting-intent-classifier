@@ -1,0 +1,17 @@
+# Deny by default, including VCS, virtualenvs, caches, secrets and training data.
+**
+!pyproject.toml
+!uv.lock
+!predictor.py
+!schemas.py
+!harness/
+harness/**
+!harness/__init__.py
+!harness/app.py
+!harness/cli.py
+!models/
+models/**
+!models/greeting_pipeline.joblib
+!reports/
+reports/**
+!reports/dataset_quality.json
