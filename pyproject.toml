@@ -23,11 +23,8 @@ dependencies = [
 Homepage = "https://github.com/NarendiranT/greeting-intent-classifier"
 Repository = "https://github.com/NarendiranT/greeting-intent-classifier"
 
-# Optional extras are not installed by `uv sync` unless requested with
-# `--extra`. The Streamlit inference harness should be added later as an
-# `inference` extra (for example `streamlit`). Do not add that extra until
-# the harness task requires it. Development-only tools belong in
-# [dependency-groups], not in runtime dependencies.
+[project.optional-dependencies]
+inference = ["streamlit>=1.68,<2"]
 
 [dependency-groups]
 dev = [

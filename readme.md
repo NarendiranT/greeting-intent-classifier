@@ -131,6 +131,15 @@ are not included in this repository.
 
 ```text
 greeting-intent-classifier/
+├── .streamlit/
+│   └── config.toml
+├── assets/
+│   ├── batch.png
+│   └── single.png
+├── harness/
+│   ├── __init__.py
+│   ├── app.py
+│   └── cli.py
 ├── models/
 │   └── greeting_pipeline.joblib
 ├── reports/
@@ -144,6 +153,7 @@ greeting-intent-classifier/
 ├── readme.md
 ├── requirements.txt
 ├── requirements-dev.txt
+├── requirements-inference.txt
 ├── schemas.py
 ├── trainer.py
 └── uv.lock
@@ -247,6 +257,7 @@ python -m pip install --require-hashes -r requirements-dev.txt
 | `.python-version` | Selects CPython 3.12 for UV |
 | `requirements.txt` | Pip-installable runtime export, including transitive packages, hashes, and environment markers |
 | `requirements-dev.txt` | Pip-installable runtime plus development export |
+| `requirements-inference.txt` | Runtime plus the optional Streamlit interface |
 
 This layout is not installed as a Python package (`tool.uv.package = false`).
 Scripts stay at the repository root.
@@ -258,13 +269,14 @@ For development tools, use `uv add --dev <name>` or
 
 To upgrade within the declared constraints, use
 `uv lock --upgrade-package <name>` for one package or `uv lock --upgrade`
-for all packages. After any lockfile change, regenerate both pip exports
+for all packages. After any lockfile change, regenerate all three pip exports
 and sync the development environment.
 
 ```bash
 uv lock --check
 uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
 uv export --locked --group dev --no-emit-project --format requirements-txt --output-file requirements-dev.txt
+uv export --locked --no-dev --extra inference --no-emit-project --format requirements-txt --output-file requirements-inference.txt
 uv sync --locked
 ```
 
@@ -324,6 +336,96 @@ differences are visible. Training uses the observed distribution unchanged.
 The stratified split produced 236 training and 60 testing rows. The
 intersection of their normalized sentence sets was empty. Any shared
 key stops training before the pipeline is fitted.
+
+## Interactive inference
+
+Run from the repository root with Python 3.12 and the trusted checked-in
+pipeline. Both interfaces call `GreetingClassifier` without training.
+They recommend a route without calling a retrieval service or LLM.
+
+### Terminal
+
+The CLI uses only the runtime dependencies. With pip, install
+`requirements.txt` as above and omit `uv run` from the examples.
+
+```bash
+uv sync --locked --no-dev
+uv run python -m harness.cli --help
+uv run python -m harness.cli --text "Hello"
+uv run python -m harness.cli --text "Hello" --threshold 0.85
+uv run python -m harness.cli --batch "Hello" "Good morning" "Explain Docker"
+uv run python -m harness.cli --interactive
+uv run python -m harness.cli --text "Hello" --json
+uv run python -m harness.cli --batch "Hello" "Explain Docker" --output predictions.json
+```
+
+Observed output for `--text "Hello"` (timing varies)
+
+```text
+[1] 'Hello'  |  greeting (1) → rag (low_greeting_probability)
+    Confidence 88.49% · Greeting 88.49% · Non-greeting 11.51% · Threshold 90.00%
+    Coverage 100.00% · Unknown False · Low confidence True · 0.3043 ms
+```
+
+At 0.85 the same message routes to greeting. Its predicted label and
+probabilities stay unchanged. Use one mode per invocation. Interactive
+mode reuses the model and accepts `/help`, `/quit`, `/exit` or EOF.
+`--json` writes a single object, an ordered batch array or one JSON
+object per interactive message. Errors and prompts go to stderr.
+`--output` creates a new JSON file for single or batch mode and refuses
+to overwrite an existing path. Only use `--model-path` with a trusted
+local Joblib file because loading one can execute code.
+
+### Streamlit
+
+Install the optional inference extra and keep it enabled when launching.
+
+```bash
+uv sync --locked --extra inference
+uv run --locked --extra inference streamlit run harness/app.py
+```
+
+Alternatively, in an activated Python 3.12 pip environment run
+
+```bash
+python -m pip install -r requirements-inference.txt
+python -m streamlit run harness/app.py
+```
+
+Open the local URL printed by Streamlit. Choose an example or enter a
+message, then select **Analyze Message**. The sidebar adjusts the greeting
+threshold from 50% to 100%. Reset restores the classifier default.
+Confidence measures the predicted class probability. Only fully recognized
+greetings meeting the greeting probability threshold qualify for the
+greeting route. The threshold is unoptimized and probabilities may be
+uncalibrated.
+
+![Single prediction and probability comparison](assets/single.png)
+
+For **Batch Prediction**, enter one message per line or upload a UTF-8
+CSV up to 2 MiB with exactly one column named `text`. Quote embedded commas.
+
+```csv
+text
+Hello
+"Hello, what is Python?"
+Explain Docker
+```
+
+Batches accept 1–1,000 messages of up to 10,000 characters each. Correct
+blank or malformed rows before retrying. CSV record numbers include the
+header. The table preserves input order and reports amortized batch timing.
+Predicted greeting counts can exceed greeting route counts.
+
+![Batch summary and ordered predictions](assets/batch.png)
+
+Download the full results as `prediction.json` or `batch_predictions.json`.
+Exports include original messages, full probabilities, thresholds and
+routing reasons. Handle them as potentially sensitive data. Inputs and
+results stay in session memory. Editing inputs or changing the threshold
+clears affected results. The server caches one model and uses a separate
+configuration copy for each rerun. Restart after replacing the model.
+The information tab reads the dataset quality report independently.
 
 ## Model Inference
 
