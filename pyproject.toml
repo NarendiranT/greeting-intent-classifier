@@ -1,0 +1,56 @@
+[project]
+name = "greeting-intent-classifier"
+version = "0.1.0"
+description = "Leakage-safe scikit-learn pipeline that classifies short text as a greeting or a non-greeting."
+readme = "readme.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Narendiran Thirunavukkarasu", email = "narendiran1510@gmail.com" },
+]
+keywords = ["machine-learning", "intent-classification", "nlp", "scikit-learn"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "joblib>=1.2.0",
+    "pandas>=2.2.3",
+    "scikit-learn==1.6.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/NarendiranT/greeting-intent-classifier"
+Repository = "https://github.com/NarendiranT/greeting-intent-classifier"
+
+# Optional extras are not installed by `uv sync` unless requested with
+# `--extra`. The Streamlit inference harness should be added later as an
+# `inference` extra (for example `streamlit`). Do not add that extra until
+# the harness task requires it. Development-only tools belong in
+# [dependency-groups], not in runtime dependencies.
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.uv]
+package = false
+# scikit-learn 1.6.1 passes the removed `iprint` option to SciPy's L-BFGS-B
+# solver. SciPy 1.16 deprecates it and 1.18 rejects it, so keep the transitive
+# SciPy pin inside the range that 1.6.1 was built against.
+constraint-dependencies = ["scipy>=1.6.0,<1.16"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

@@ -127,51 +127,161 @@ are not included in this repository.
 ## Project Structure
 
 ```text
-greeting_ml_model/
-├── assets/
-│   └── banner.png
+greeting-intent-classifier/
 ├── models/
 │   └── greeting_pipeline.joblib
+├── .gitignore
+├── .python-version
 ├── greeting_dataset.csv
+├── pyproject.toml
+├── readme.md
+├── requirements.txt
+├── requirements-dev.txt
 ├── trainer.py
-└── README.md
+└── uv.lock
 ```
+
+`pyproject.toml` is the only file to edit when dependencies change.
+`uv.lock`, `requirements.txt`, and `requirements-dev.txt` are generated.
 
 ## Getting Started
 
-### 1. Clone the repository
+Python 3.12 is the supported interpreter. It is a stable release with
+security support through October 2028, and it is within the range tested
+with the serialized scikit-learn 1.6.1 pipeline. Newer CPython releases
+are intentionally not selected.
+
+The checked-in model was serialized with scikit-learn 1.6.1. That version
+is pinned so inference does not cross scikit-learn releases. SciPy is
+constrained to `>=1.6.0,<1.16` because 1.16 deprecates, and 1.18 removes,
+a solver option that scikit-learn 1.6.1 still passes.
+
+### Recommended installation using UV
+
+[UV](https://docs.astral.sh/uv/) resolves dependencies, writes `uv.lock`,
+and manages the project virtual environment. Install it once:
 
 ```bash
-git clone https://github.com/NarendiranT/greeting_ml_model.git
-cd greeting_ml_model
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2. Create a virtual environment
+On Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+UV reads `.python-version` and can download CPython 3.12 if it is not
+already installed (`uv python install 3.12`).
+
+```bash
+git clone https://github.com/NarendiranT/greeting-intent-classifier.git
+cd greeting-intent-classifier
+uv sync --locked
+uv run python trainer.py
+```
+
+`uv sync --locked` installs the locked runtime dependencies and the `dev`
+group (pytest, pytest-cov, and Ruff). It fails if `uv.lock` is out of date.
+Use `uv sync --locked --no-dev` for a runtime-only environment.
+
+The script reads `greeting_dataset.csv` from the same directory as
+`trainer.py`, so it can be run from any working directory.
+
+The script prints sample counts, class distribution and evaluation
+metrics, then generates a single artifact (the `models/` directory is
+created if needed):
+
+- `models/greeting_pipeline.joblib`
+
+### Alternative installation using pip
+
+`requirements.txt` is exported from `uv.lock`. Do not edit it by hand.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
+python trainer.py
 ```
 
-For Windows:
+The `python` command must be Python 3.12.
 
-```bash
+For Windows (Command Prompt):
+
+```bat
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+For Windows (PowerShell):
 
-```bash
-pip install pandas scikit-learn joblib
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
-### 4. Train the model
-
-Run the training script:
+A complete development environment, including the runtime packages, is:
 
 ```bash
-python trainer.py
+pip install -r requirements-dev.txt
 ```
+
+`requirements-dev.txt` is also generated. Do not edit it by hand.
+
+### Dependency management
+
+| File | Purpose |
+|---|---|
+| `pyproject.toml` | Source of truth for metadata, runtime dependencies, the `dev` group, and tool configuration |
+| `uv.lock` | Fully resolved lockfile used by `uv sync --locked`. Do not edit it |
+| `.python-version` | Selects CPython 3.12 for UV |
+| `requirements.txt` | Pip-installable runtime export, including transitive packages, hashes, and environment markers |
+| `requirements-dev.txt` | Pip-installable runtime plus development export |
+
+This layout is not installed as a Python package (`tool.uv.package = false`).
+Scripts stay at the repository root.
+
+Add or remove a runtime dependency, then refresh the lockfile and exports:
+
+```bash
+uv add pandas
+uv remove pandas
+uv lock
+uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
+uv export --locked --group dev --no-emit-project --format requirements-txt --output-file requirements-dev.txt
+```
+
+Development tools use the `dev` group:
+
+```bash
+uv add --dev pytest
+uv remove --dev pytest
+uv lock --upgrade
+```
+
+`uv lock --upgrade` refreshes every locked package inside the constraints
+in `pyproject.toml`. Upgrade one package with `uv lock --upgrade-package <name>`.
+
+Run Ruff from the synced environment:
+
+```bash
+uv run ruff check .
+```
+
+`uv run ruff format` can rewrite Python layout. It is available, but the
+current sources are not formatted with it, so formatting is not part of
+the required check.
+
+Future automated tests can be run with `uv run pytest`. No test suite is
+included yet. Coverage reporting is available through pytest-cov once
+tests exist.
+
+Optional extras are not installed by `uv sync` unless requested with
+`--extra`. The Streamlit inference harness should be added later as an
+`inference` extra and must not be added until that task requires it.
+The same project file can later grow more dependency groups for CI,
+a CLI, or Docker without changing the training script. Docker and GitHub
+Actions can install from `uv sync --locked` or from `requirements.txt`;
+those workflows are not included yet.
 
 The script reads `greeting_dataset.csv` from the same
 directory as `trainer.py`, so it can be run from any
@@ -217,7 +327,9 @@ Predictions use the label encoding defined in
 the training dataset.
 
 Only load trusted serialized model artifacts.
-Use compatible versions of scikit-learn and joblib.
+Load them with scikit-learn 1.6.1, the version that serialized
+`models/greeting_pipeline.joblib`. A different scikit-learn release
+is not a supported loader for that artifact.
 
 ## Illustrative Use Cases
 
