@@ -1,51 +1,101 @@
 text,expected_intent,category
-Hello everybody!,greeting,pure_greeting
-"Hi, good evening!",greeting,pure_greeting
-Hey there friend!,greeting,pure_greeting
-Morning folks!,greeting,pure_greeting
-Hellooo there!,greeting,pure_greeting
-Good afternoon to you!,greeting,pure_greeting
-"Hello, nice to meet you!",greeting,pure_greeting
-Hi again everyone,greeting,pure_greeting
-Greetings from Chennai!,greeting,pure_greeting
-"Hey, how are you doing?",greeting,pure_greeting
-Good morning team!,greeting,pure_greeting
-Howdy neighbour!,greeting,pure_greeting
-Heyyy 👋,greeting,pure_greeting
-Welcome back friend!,greeting,pure_greeting
-"Hi there, good morning!",greeting,pure_greeting
-How do I recover a deleted branch?,non_greeting,non_greeting
-What time does the library close today?,non_greeting,non_greeting
-Convert twelve miles to kilometres.,non_greeting,non_greeting
-Can you explain how a cache works?,non_greeting,non_greeting
-List three ways to save water.,non_greeting,non_greeting
-Why is my laptop fan so loud?,non_greeting,non_greeting
-Where can I find the meeting notes?,non_greeting,non_greeting
-Show me a Python list comprehension.,non_greeting,non_greeting
-Who wrote The Left Hand of Darkness?,non_greeting,non_greeting
-Please translate this paragraph into Tamil.,non_greeting,non_greeting
-Is it going to rain this weekend?,non_greeting,non_greeting
-How much is fifteen percent of eighty?,non_greeting,non_greeting
-Compare TCP with UDP.,non_greeting,non_greeting
-What does a database index do?,non_greeting,non_greeting
-Summarise the last two emails.,non_greeting,non_greeting
-"Hello, can you reset my password?",non_greeting,mixed_intent
-Hi! Where is my order?,non_greeting,mixed_intent
-"Good morning, what time is it?",non_greeting,mixed_intent
-Hey there! Explain recursion in Python.,non_greeting,mixed_intent
-"Hi team, please review my pull request.",non_greeting,mixed_intent
-"Good evening, how do I cancel a ticket?",non_greeting,mixed_intent
-Hello again. Tell me a joke about cats.,non_greeting,mixed_intent
-"Hey, can you help me?",non_greeting,mixed_intent
-"Hii, what's the capital of Peru?",non_greeting,mixed_intent
-"Hi there, send me the invoice.",non_greeting,mixed_intent
-Diagnose kubelet CrashLoopBackOff.,non_greeting,unfamiliar_vocabulary
-What causes QUIC handshake failures?,non_greeting,unfamiliar_vocabulary
-Explain homomorphic encryption.,non_greeting,unfamiliar_vocabulary
-How does CRISPR-Cas9 target DNA?,non_greeting,unfamiliar_vocabulary
-Troubleshoot PostgreSQL autovacuum lag.,non_greeting,unfamiliar_vocabulary
-That makes more sense now.,non_greeting,conversational
-Not quite what I meant.,non_greeting,conversational
-"Thanks, that's all for now.",non_greeting,conversational
-One more thing...,non_greeting,conversational
-Sounds good to me!,non_greeting,conversational
+"Well hello, early birds!",greeting,pure_greeting
+Hiya from the back row,greeting,pure_greeting
+Good evening to everyone here,greeting,pure_greeting
+"Hey folks, how's it going?",greeting,pure_greeting
+G'day stranger,greeting,pure_greeting
+"Morning, you two!",greeting,pure_greeting
+HELLOOO friends 👋,greeting,pure_greeting
+Nice to finally meet everyone,greeting,pure_greeting
+"Heya, long time no see",greeting,pure_greeting
+"Hi there, how are things?",greeting,pure_greeting
+Greetings to the whole crew,greeting,pure_greeting
+A very good afternoon to you all,greeting,pure_greeting
+"Yo, what's good?",greeting,pure_greeting
+"How do you do, professor?",greeting,pure_greeting
+Hiii from my side,greeting,pure_greeting
+Hello and a warm welcome,greeting,pure_greeting
+Pleased to meet ya,greeting,pure_greeting
+"What's up, buddy?",greeting,pure_greeting
+"Hi all, just popping in to say hello",greeting,pure_greeting
+Good to see you online again,greeting,pure_greeting
+"Hey hey, happy Monday",greeting,pure_greeting
+"Evening everyone, hope you're well",greeting,pure_greeting
+Howdy from down under,greeting,pure_greeting
+Hello over there!,greeting,pure_greeting
+"Hi, nice to connect with you",greeting,pure_greeting
+Heyyyy team,greeting,pure_greeting
+"Good morning, fellow readers",greeting,pure_greeting
+"How are you doing today, friend?",greeting,pure_greeting
+"Salutations, earthlings",greeting,pure_greeting
+Hi 👋 first time here,greeting,pure_greeting
+Can I take a folding bike on the metro?,non_greeting,non_greeting
+Why does a mirror fog up after a shower?,non_greeting,non_greeting
+I need a receipt for my most recent renewal,non_greeting,non_greeting
+Find a quieter route to the museum,non_greeting,non_greeting
+What would a three-day pass cost?,non_greeting,non_greeting
+The tracking link just loops back to the home page,non_greeting,non_greeting
+Is there a way to pause deliveries while I'm away?,non_greeting,non_greeting
+Draft a polite refusal for a dinner invite,non_greeting,non_greeting
+What is the plural of syllabus?,non_greeting,non_greeting
+Help me split the grocery bill four ways,non_greeting,non_greeting
+When will the morning ferry be back in service?,non_greeting,non_greeting
+Why did I get a welcome email twice?,non_greeting,non_greeting
+How do I say good night in Welsh?,non_greeting,non_greeting
+Give me two reasons to choose cork flooring,non_greeting,non_greeting
+Which of these plans includes a guest pass?,non_greeting,non_greeting
+I'd like someone to look into an odd charge,non_greeting,non_greeting
+The app won't let me change my language,non_greeting,non_greeting
+What's the difference between dusk and twilight?,non_greeting,non_greeting
+Please put the packing list in alphabetical order,non_greeting,non_greeting
+Is hello too casual for a cover letter?,non_greeting,non_greeting
+Can you pick a title for this chapter?,non_greeting,non_greeting
+Remind me to bring the spare key,non_greeting,non_greeting
+Suggest a substitute for eggs in pancakes,non_greeting,non_greeting
+Where did the expression howdy come from?,non_greeting,non_greeting
+Does this warranty cover a cracked hinge?,non_greeting,non_greeting
+"Hi, could I move my pickup to Friday?",non_greeting,mixed_intent
+Good morning! My boarding pass won't open,non_greeting,mixed_intent
+"Hey, any news on the refund?",non_greeting,mixed_intent
+"Hello team, who's taking minutes today?",non_greeting,mixed_intent
+"Howdy, show me a map of the venue",non_greeting,mixed_intent
+Hi there. Do you ship to islands?,non_greeting,mixed_intent
+"Hey friend, tell me what this symbol means",non_greeting,mixed_intent
+"Good evening, I'd like to speak to a supervisor",non_greeting,mixed_intent
+Yo can you check my spelling?,non_greeting,mixed_intent
+Hiya! Why is the total higher at checkout?,non_greeting,mixed_intent
+"Hello, list the missing files",non_greeting,mixed_intent
+"Hey all, has anyone seen the agenda?",non_greeting,mixed_intent
+Good afternoon. Is the pool heated?,non_greeting,mixed_intent
+"Hi, please stop sending reminders",non_greeting,mixed_intent
+"Hello again, what's new in version two?",non_greeting,mixed_intent
+Morning! Find me a vegan lunch nearby,non_greeting,mixed_intent
+"Hey there, how are you storing my data?",non_greeting,mixed_intent
+HI can I export as PDF,non_greeting,mixed_intent
+"Greetings, I need help with a locked screen",non_greeting,mixed_intent
+Hello 👋 write a limerick about a kite,non_greeting,mixed_intent
+What determines a Kafka consumer group's lag?,non_greeting,unfamiliar_vocabulary
+Tune an HNSW index for recall,non_greeting,unfamiliar_vocabulary
+My container exits with status 137,non_greeting,unfamiliar_vocabulary
+Explain the difference between a coroutine and a thread,non_greeting,unfamiliar_vocabulary
+Can S3 expire incomplete multipart uploads?,non_greeting,unfamiliar_vocabulary
+Why is my pod stuck in Terminating?,non_greeting,unfamiliar_vocabulary
+Where does pip store its wheel cache?,non_greeting,unfamiliar_vocabulary
+Show an example of a Python context manager,non_greeting,unfamiliar_vocabulary
+Does a reranker help with short queries?,non_greeting,unfamiliar_vocabulary
+How do I rotate a signing key without downtime?,non_greeting,unfamiliar_vocabulary
+Debounce this search field,non_greeting,unfamiliar_vocabulary
+Describe the role of a Raft quorum,non_greeting,unfamiliar_vocabulary
+What is speculative decoding in an LLM?,non_greeting,unfamiliar_vocabulary
+Why is the Parquet footer missing?,non_greeting,unfamiliar_vocabulary
+Compare BM25 with dense retrieval,non_greeting,unfamiliar_vocabulary
+"Oh, fair enough",non_greeting,conversational
+Not until tomorrow,non_greeting,conversational
+Good night and take care,non_greeting,conversational
+Thanks for the warm welcome,non_greeting,conversational
+That's a good start,non_greeting,conversational
+I was just about to say that,non_greeting,conversational
+"Hmm, maybe the other one",non_greeting,conversational
+We already said hello,non_greeting,conversational
+"I'm all set now, cheers",non_greeting,conversational
+Wait a second please,non_greeting,conversational

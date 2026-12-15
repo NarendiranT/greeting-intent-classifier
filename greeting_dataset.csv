@@ -1,347 +1,1001 @@
 Sentence,Label
-Good morning!,1
-Birds are singing outside.,0
-Aloha!,1
-Kids are playing in the park.,0
-Salaam alaikum!,1
-Salaam!,1
-I'm learning to dance.,0
-I can smell fresh baked bread.,0
-What did you eat today?,0
-He fixed the computer.,0
-I bought a new car.,0
-I can hear the ocean waves.,0
-Happy birthday!,1
-They're watching a movie.,0
-The market is bustling with people.,0
-I'm going on vacation next week.,0
-Selamat pagi!,1
-He's my brother.,0
-The cake is delicious.,0
-There's a rainbow in the sky.,0
-Happy Easter!,1
-Sawubona!,1
-She plays the guitar.,0
-Do you have a pen?,0
-How are you?,1
-Cheers!,1
-As-salaam-alaikum!,1
-Where are you going?,0
-Jambo!,1
-Kia ora!,1
-Zdravstvuyte!,1
-She's moving to Paris.,0
-The weather is nice today.,0
-Happy Hanukkah!,1
-Are you hungry?,0
-Which way to the airport?,0
-Can I help you?,0
-Namaste!,1
-Have you seen this movie?,0
-Who won the game?,0
-Congratulations!,1
-Hallo!,1
-Happy anniversary!,1
-It's raining cats and dogs.,0
-Season's greetings!,1
-Merry Christmas!,1
-The leaves are falling.,0
-Happy New Year!,1
-Shalom!,1
-How's it going?,1
-Best wishes!,1
-Konnichiwa!,1
-Howdy!,1
-Hello!,1
-The museum is crowded today.,0
-The city lights are mesmerizing.,0
-Happy Diwali!,1
-It's snowing outside.,0
-Hey!,1
-How much is this?,0
-What time is it?,0
-There's a traffic jam on the main road.,0
-We won the match.,0
-Happy holidays!,1
-The sun is shining brightly.,0
-How have you been?,1
-Vanakkam!,1
-What's your favorite book?,0
-Why is the sky blue?,0
-Hola!,1
-When is your birthday?,0
-I love chocolate.,0
-Eid Mubarak!,1
-Greetings!,1
-Tashi delek!,1
-Annyeonghaseyo!,1
-What's up?,1
-Sabai dee!,1
-Long time no see!,1
-The stars are beautiful tonight.,0
-Merhaba!,1
-Bonjour!,1
-Ni hao!,1
-Good afternoon!,1
-Shubh prabhat!,1
-Mabuhay!,1
-Sat sri akal!,1
-Jai Jinendra!,1
-Ciao!,1
-Good evening!,1
-Hi there!,1
-The concert was amazing.,0
-Buna!,1
-The train just left the station.,0
-She's afraid of spiders.,0
-The coffee smells good.,0
-Hej!,1
-Sup?,1
-The baby is laughing.,0
-Is this seat taken?,0
-What's the capital of France?,0
-Hello again!,1
-I can't believe it.,0
-Do you know her?,0
-What's your name?,0
-Why are you here?,0
-Labas!,1
-I can hear an alarm ringing.,0
-There's a kite in the sky.,0
-Why is he late?,0
-Where's the restroom?,0
-There's a squirrel in the tree.,0
-Sveiki!,1
-They're in the garden.,0
-Hey there!,1
-I'll be back soon.,0
-Glad to see you!,1
-Yo!,1
-The moon looks beautiful.,0
-The book was boring.,0
-The clouds are moving fast.,0
-How's everything?,1
-People are waiting for the bus.,0
-It's been a while!,1
-He's very punctual.,0
-Do you like ice cream?,0
-It's too hot today.,0
-Can you pass the salt?,0
-Is it going to rain?,0
-Olá!,1
-Hei!,1
-Dzien dobry!,1
-Pleased to meet you!,1
-I'm not feeling well.,0
-Hallå!,1
-Salut!,1
-Hiya!,1
-Ahoj!,1
-She's really talented.,0
-The room is dimly lit.,0
-Good to see you!,1
-Hallå!,1
-Why is he late?,0
-The wind is howling.,0
-You're a sight for sore eyes!,1
-Buna!,1
-There's a kite in the sky.,0
-Have you done your homework?,0
-What brings you here?,1
-Bok!,1
-Is it going to rain?,0
-She's really talented.,0
-Hej!,1
-Great seeing you!,1
-The flowers are blooming.,0
-Salut!,1
-Where's the restroom?,0
-It's too hot today.,0
-The kids are making a sandcastle.,0
-Cheers mate!,1
-Someone dropped their wallet.,0
-People are waiting for the bus.,0
-She's afraid of spiders.,0
-Life is unpredictable.,0
-The baby is laughing.,0
-There's a bird's nest on that tree.,0
-I can't believe it.,0
-Sveiki!,1
-He's very punctual.,0
-Salama!,1
-The cat is sleeping on the couch.,0
-What's the capital of France?,0
-Is this seat taken?,0
-Dogs are loyal pets.,0
-Lookin' good!,1
-The movie is about to start.,0
-I have a dentist appointment.,0
-Are you coming to the party?,0
-Winter is coming.,0
-What's your name?,0
-Salve!,1
-The train just left the station.,0
-How's life treating you?,1
-Can you sing?,0
-There's a squirrel in the tree.,0
-Look who's here!,1
-What's the date today?,0
-Ahoj!,1
-We need to talk.,0
-The book was boring.,0
-She's a rising star.,0
-Barev!,1
-How's everything?,1
-You good?,1
-I can hear an alarm ringing.,0
-I'm not feeling well.,0
-Do you have any siblings?,0
-The concert was amazing.,0
-Geia!,1
-The room is dimly lit.,0
-Missed you!,1
-I love the mountains.,0
-Do you like ice cream?,0
-Are they related?,0
-Yassas!,1
-Why are you here?,0
-He's quite the character.,0
-Privet!,1
-Hello again!,1
-The moon looks beautiful.,0
-Good to have you back!,1
-Do you know her?,0
-The clouds are moving fast.,0
-It's a full moon tonight.,0
-It's been a while!,1
-Have you been here before?,0
-Someone's at the door.,0
-Kumusta?,1
-Can you pass the salt?,0
-Hei!,1
-Hey there!,1
-Hiya!,1
-The coffee smells good.,0
-Music is a universal language.,0
-Sup?,1
-Dzien dobry!,1
-Glad to see you!,1
-Yo!,1
-The sea is calm today.,0
-The fountain is dry.,0
-Did he call?,0
-Salam!,1
-Olá!,1
-Good to see you!,1
-They're in the garden.,0
-I'll be back soon.,0
-Qanuipit?,1
-Pleased to meet you!,1
-Labas!,1
-Is the meeting postponed?,0
-What's for dinner?,0
-Chào bạn!,1
-"Hello there, AI.",1
-Kids are flying kites.,0
-Hoi!,1
-What can you do for me today?,1
-What's the speed of light?,0
-God dag!,1
-Machines can't feel emotions.,0
-I think it's going to rain.,0
-Can machines think?,0
-The universe is vast.,0
-"How are you, AI?",1
-Hai!,1
-How does photosynthesis work?,0
-Where's the nearest gas station?,0
-Hi assistant!,1
-What's the latest news?,0
-The world is full of wonders.,0
-Selam!,1
-The forest is dense and green.,0
-Learning never ends.,0
-Someone's playing the piano.,0
-Hi machine!,1
-Hello digital friend!,1
-The water is crystal clear.,0
-The bus is running late.,0
-Habari!,1
-Artificial intelligence is the future.,0
-Tere!,1
-There's a rainbow after the rain.,0
-Dia dhuit!,1
-The cake is melting in the sun.,0
-The dog is chasing its tail.,0
-Moien!,1
-This is the best day ever!,0
-"Greetings, computer.",1
-"Good day, bot.",1
-He's moving to Japan next year.,0
-Hey bot!,1
-They're building a new park.,0
-Where can I find good music?,0
-She wrote a book about her adventures.,0
-The sky is cloudy today.,0
-How tall is the Eiffel Tower?,0
-Hello virtual assistant.,1
-Why do we dream?,0
-Grüezi!,1
-Why do birds fly south in the winter?,0
-How old is the universe?,0
-The mountains look majestic.,0
-Chocolate is made from cocoa beans.,0
-Sdrasti!,1
-Oi!,1
-Yoohoo!,1
-"What's your status, bot?",1
-Shup?,1
-People are lining up outside the theater.,0
-Hey virtual friend!,1
-The Grand Canyon is in Arizona.,0
-Hyvää päivää!,1
-Who wrote 'To Kill a Mockingbird'?,0
-What's the capital of Brazil?,0
-"Good to see you, assistant.",1
-Wagwan?,1
-Kamon acho?,1
-Where was the first Olympics held?,0
-How far is Mars from Earth?,0
-Namaskāram!,1
-Tjena!,1
-"Ready to assist, AI?",1
-When did World War II end?,0
-"How can you assist today, bot?",1
-Kem cho?,1
-Shena!,1
-Hello digital companion!,1
-Hey buddy!,1
-Kifak?,1
-Polar bears are not actually white; their fur is translucent.,0
-Yn ôl!,1
-What's crackin'?,1
-Koritsi!,1
-Halló!,1
-"Hello and welcome, digital friend.",1
-Zdravo!,1
-What's the tallest mountain?,0
-Birds are flocking to the south.,0
-Ćao!,1
-"Ready for instructions, machine?",1
-Saluton!,1
-The smell of barbecue is in the air.,0
-Apa khabar!,1
-How's tricks?,1
-Kaise ho?,1
-"Hey machine, let's get to work.",1
-Is tá tú?,1
-The street performer is gathering a crowd.,0
-Nǐ hǎo ma?,1
-Khubam!,1
-"Hello AI, what's new?",1
-Halo!,1
-How goes it?,1
-Jazz originated in New Orleans.,0
-The Great Wall of China can't be seen from space with the naked eye.,0
-Peekaboo!,1
-Who invented the telephone?,0
+"Hello, how do I start a Kubernetes job?",0
+Suggest a greeting for a wedding card,0
+When should I use a StatefulSet?,0
+Why is the transaction blocked?,0
+Hello everybody in chat,1
+Remove the extra seat on my plan,0
+A cheerful morning hello,1
+Hello please write a short bio,0
+Greetings and good wishes,1
+Can you read the last line again?,0
+"G'day folks, how are ya?",1
+How do you do? Please sign this form,0
+Explain the water cycle to a child,0
+What should I put in a travel sketchbook?,0
+Will this adapter work abroad?,0
+Make this paragraph sound less formal,0
+Hii how can I learn Python,0
+"Hiya, delighted to connect",1
+"Good morning team, send me your availability",0
+"Hello there, chatbot",1
+Can I have a copy of the bill?,0
+"Hey you, tell me a story",0
+Peace and greetings,1
+When does the summer sale end?,0
+My roses have yellow leaves,0
+Can I close my account permanently?,0
+Suggest a film for a family evening,0
+Find an afternoon slot for the review,0
+Hello to whoever's listening,1
+"Hey, can AWS host my blog?",0
+Can you explain that more slowly?,0
+Compare Redis and an in-memory dictionary,0
+"Hey, let's play twenty questions",0
+Is support open this evening?,0
+What is the difference between PUT and PATCH?,0
+"Hi, just waving!",1
+Please turn on subtitles,0
+Good evening. Can you book a table for six?,0
+Hey friends and neighbours,1
+When was the printing press invented?,0
+"Hello, lovely people",1
+Hi from the train,1
+"Hello, set up a Python environment",0
+"Oi, hello you",1
+Can I collect this in person?,0
+"Hi, can I get a menu?",0
+Sup everyone in chat,1
+"You alright, mate?",1
+"Hi there, how big is the moon?",0
+"Evening, boss",1
+What's the difference between an alligator and a crocodile?,0
+Signing off now,0
+"Hey, how goes your day?",1
+"Hey there, how ya been?",1
+How was the first clock made?,0
+What's the chance of rolling doubles?,0
+Can I say good morning after noon?,0
+"Hey, find the bug in this loop",0
+Welcome everyone to the session,1
+Show the numbers as percentages,0
+Create a savings tracker,0
+Good day to the entire group,1
+Please start from the beginning,0
+Hello and namaste,1
+Heyy there 👋,1
+Does DynamoDB support transactions?,0
+"Hi AI, nice to meet you",1
+Hello to the room,1
+"Hullo there, how are ya",1
+Hi everyone online,1
+"Hello again, folks",1
+Hello everyone watching,1
+I want to change the delivery instructions,0
+Lovely to reconnect with you,1
+Rewrite the ending in the past tense,0
+How do readiness and liveness probes differ?,0
+"Morning, I need a copy of the agreement",0
+How can I scale a deployment to three replicas?,0
+"Hey, morning to you too",1
+What is the difference between recall and precision?,0
+"Hi, play some relaxing music",0
+Help me phrase an apology,0
+Hiya gang,1
+"Hi team, the lift is out of order",0
+Morninnng!,1
+"Hey assistant, explain how a database works",0
+Describe a simple prompt evaluation,0
+"Greetings, fellow book lovers",1
+Why won't my dough rise?,0
+Hey you guys,1
+Can a year have fifty-three weeks?,0
+"Greetings, esteemed guests",1
+What are the main layers of the Earth?,0
+Write a two-minute welcome speech,0
+"Hey there, nice meeting you",1
+Why is my TLS certificate rejected?,0
+"Hey hey, how's the world treating you?",1
+The calendar shows the wrong time zone,0
+"Hi there, fellow parents",1
+"Hello folks, what is the dress code?",0
+How do you respond to how are you in Spanish?,0
+"Hey, just saying hello",1
+How does a package manager resolve conflicts?,0
+Why does my shell script exit early?,0
+Turn off the morning notification,0
+All clear on my side,0
+What's the safest way to rename a tracked file?,0
+"Hi, what's on my calendar?",0
+"Hello chat, nice to join you",1
+Please finish this poem,0
+"Hello, how are things progressing on the order?",0
+"Good evening, distinguished guests",1
+Is breakfast included with the room?,0
+Just wanted to say hi,1
+A happy hello to you too,1
+"Morning, status?",0
+Hey big sis,1
+Remind me about the library books,0
+"Hey, it's been ages!",1
+"Hey, you doing okay?",1
+Should I use a comma after hi?,0
+Where is the birthplace of jazz music?,0
+Say hello to the rest of the group,0
+"Heyyy, long time!",1
+Split this payment into instalments,0
+"Hi professor, nice to meet you",1
+Hey 👋 what's the wifi speed?,0
+Hello can I have a refund,0
+What's a race condition in async code?,0
+What are other ways of saying thank you?,0
+Read a JSON file using pathlib,0
+"Hi, is this the right place for support?",0
+What's the difference between EBS and EFS?,0
+"Welcome, it's great to see you",1
+My printer leaves blank lines,0
+"Hello again, put tea on the list",0
+Howdy from this side,1
+"Top of the morning, friends",1
+"Hi everyone, hope you're having a lovely day",1
+"Hello, can you draw a tree?",0
+Explain context windows in plain English,0
+Write a SQL query for duplicate rows,0
+Explain the difference between RAM and disk,0
+"Hello, digital assistant",1
+"Hi there, can we switch seats?",0
+Goooood morning!,1
+I'd like a different colour,0
+Nice to see you this morning,1
+"Good day to you, sir",1
+How long does the battery last?,0
+"Hi, tell me about the pyramids",0
+When does an inner join lose records?,0
+Show me the prices in euros,0
+Summarize the main points of the article,0
+What exactly do you mean by that?,0
+Where can I download my statements?,0
+hEy friendos,1
+A hearty welcome to you,1
+Why do people get jet lag?,0
+Hey can you explain gravity?,0
+How many seconds are in a week?,0
+How's the day treating you?,1
+Teach me how to fold a paper crane,0
+"Hello there, welcome to the chat",1
+Take care out there,0
+Why does the light keep blinking?,0
+"Hey there, is anyone here?",1
+"Hello, details please",0
+How far away is the nearest star?,0
+"Good afternoon folks, how's everyone?",1
+How do I save a fitted pipeline?,0
+Stop the automatic renewal,0
+I was charged for an item I returned,0
+"Hey, welcome home",1
+The first line should say welcome,0
+"Hi everyone, how do I start the server?",0
+Where is the nearest accessible entrance?,0
+"Good evening, glad to be here",1
+Why did you suggest this?,0
+That sounds familiar,0
+"Happy Friday, hello from the bus!",1
+"Hi there, fellow learners",1
+How are we all doing?,1
+Happy Saturday morning!,1
+"Morning, my love",1
+Enable two-step verification for me,0
+"Never mind, found it",0
+Why does Python treat an empty list as false?,0
+Explain a rolling update,0
+And a good morning to you,1
+"Howdy, welcome aboard",1
+Hello world out there,1
+"Hey you, happy Thursday",1
+Let me know when the service is back,0
+I'm unable to sign in from my tablet,0
+How do I tune a guitar by ear?,0
+Is this offer still good?,0
+"Well hey, fancy seeing you here",1
+"Dear team, good morning",1
+Bonjour everyone,1
+Which port is exposed by this container?,0
+"Hey dude, been a while",1
+How's everyone feeling today?,1
+Can lightning strike the same spot twice?,0
+"Catch you later, friend",0
+How are you doing this evening?,1
+"Yes, that's the one",0
+"Morning, welcome to the call",1
+"Hi bot, compare RAG and fine tuning",0
+Hello to the folks in the studio,1
+I didn't catch that,0
+Explain the joke to me,0
+Hey does this model support images?,0
+How lovely to meet you,1
+How can I remove a coffee stain?,0
+"Hello, how are you? I need directions",0
+How long until the end of the month?,0
+What does the word hello mean?,0
+"Howdy, why is the garden gate locked?",0
+The search button does nothing,0
+"Evenin’, dear neighbour",1
+Where do I change my display name?,0
+How are things going your way?,1
+Hi there to all,1
+Why does my classifier overfit?,0
+"Good evening team, hope all is well",1
+Can I scan documents with my phone?,0
+A fine morning to you,1
+Set a budget alert for an AWS account,0
+How do I calculate simple interest?,0
+Heya pal,1
+Can a browser cache an API response?,0
+Do you have a source for that?,0
+Where can I leave my bags overnight?,0
+"Hello, I'd like to extend my stay",0
+heyyy how r u,1
+"Hey there, can you edit a sentence?",0
+What materials can go in the recycling bin?,0
+Convert five litres to gallons,0
+"Hi everyone, nice to be here",1
+Hello! What do otters eat?,0
+How does a tokenizer handle punctuation?,0
+Translate good morning into Italian,0
+Explain a median with an example,0
+What's new with you lately?,1
+Helloo team!,1
+Hellooooo!,1
+I lost my bus pass yesterday,0
+"Hey buddy, how's life?",1
+"Good afternoon, council members",1
+"Morning there, partner",1
+How many strings does a viola have?,0
+A big hi to all the newcomers,1
+"Good day, assistant",1
+Hiii there buddy,1
+Why do people wave when they greet someone?,0
+Greetings from a rainy town,1
+Is there another solution?,0
+Hey! Help!,0
+"Hi, pleased to be joining you",1
+Hi there! Teach me a card trick,0
+Compare the two camera lenses,0
+"Good morning, how's the weather today?",0
+My free trial ended too soon,0
+Hiya :),1
+"Good morning, connect me to the help desk",0
+"Hey, nice to put a face to the name",1
+Tell me how to fix a squeaky chair,0
+I'm grateful for the help,0
+What does a fixed rate mean?,0
+Hi from the front row,1
+Heya how u doin,1
+"Hello, good afternoon everyone",1
+How long can a camel travel without drinking?,0
+So nice meeting you today,1
+Good morning everyone here today,1
+Can I freeze fresh herbs?,0
+Ayo friends,1
+"First of all, hello!",1
+Can I request a tax invoice?,0
+"Hi friend, welcome back",1
+Does the device come with a charger?,0
+"Good morning, sleepyhead",1
+Why was my card declined?,0
+Great to see you back online,1
+"Hi there, I would like to donate books",0
+Big hello from a longtime reader,1
+I need to exchange a pair of shoes,0
+What does RAG add to a chatbot?,0
+"Hello, why is my code so slow?",0
+Give me a recipe without nuts,0
+Well howdy y'all,1
+What did we decide at yesterday's meeting?,0
+How do I keep the room cool in summer?,0
+Is a tomato a berry?,0
+"Hello, do you have a lost and found?",0
+"Hi team, good morning",1
+"Helloooo, anybody there?",1
+Does salt dissolve faster in warm water?,0
+Give me a quick pasta recipe,0
+"Hey, glad you're here",1
+Estimate the paint needed for a small room,0
+Where do monarch butterflies spend winter?,0
+Greetings to you from overseas,1
+Are children admitted free on Sundays?,0
+"Hi, where are the container logs?",0
+"Good day, how have you been?",1
+"Howdy, how far is the beach?",0
+Why does bread go stale?,0
+A bright good morning,1
+What's a good substitute for coriander?,0
+What's the perimeter of a hexagon?,0
+Can I use oat milk in this?,0
+"Hey buddy, how do I get a new card?",0
+"Hello folks, happy Friday",1
+Show me running containers only,0
+Give me the short version,0
+Why is my function returning None?,0
+How is everybody doing today?,1
+"Shalom, my friend",1
+The lid arrived broken,0
+Why is the workflow waiting for a runner?,0
+"Hey, why?",0
+"Hi, how do you do?",1
+Why is the kitchen tap dripping?,0
+"Hello dear, hope you're well",1
+"Hi folks, I can't see my tickets",0
+How do returns work for gifts?,0
+What does an IAM role allow?,0
+"Howdy boss, how's your day?",1
+Hi and good evening,1
+How are things with you today?,1
+"Yo, got a minute to talk about rent?",0
+"Hello there, hope all is good",1
+When should I use cross validation?,0
+I miss the old layout,0
+Do fish need to sleep?,0
+The video has no sound,0
+"Welcome, what a nice surprise!",1
+"Hi there, coach",1
+How old are the oldest living trees?,0
+Sup my friend,1
+"Morning, fellow travellers",1
+"Hi there, I'm here",1
+Who made this application?,0
+Repeat the last step,0
+"Hello hello, nice to be here",1
+"Morning, glad to see you",1
+Are there any spaces left?,0
+"Hi friend, do you remember my last request?",0
+How do I ignore Python bytecode?,0
+Please add me to the waiting list,0
+Hello team. Please send a payment link.,0
+It's a pleasure to meet you all,1
+Waving hello from here,1
+A pleasant afternoon to you,1
+"Hello, please give me a hand",0
+Which Python version introduced pattern matching?,0
+"Hi, how's everything going?",1
+I need a banner that reads good evening,0
+Find the largest file in a folder,0
+Name the largest desert by area,0
+"Aloha, friends",1
+Evening from here,1
+Why am I still getting these emails?,0
+"Hi, what's up with my delivery?",0
+How does a language model generate text?,0
+I'd like to book a return ticket,0
+Read a multiline string from standard input,0
+"Good morning, is the shop open yet?",0
+Hello to all my classmates,1
+How do I give a function read access to a bucket?,0
+Hello members of the panel,1
+Why do we need a random seed?,0
+"Hey, great to meet you",1
+How can I speed up this nested loop?,0
+Describe the role of the ingress controller,0
+Good evening to those joining us,1
+Hello and welcome aboard,1
+"Hello there, can you do maths?",0
+"Fair point, I suppose",0
+"Afternoon everybody, welcome",1
+Happy Saturday evening everyone,1
+Change my reservation to a window seat,0
+Thanks for that!,0
+Hello this evening,1
+Ciao folks,1
+"Hey mate, good morning",1
+"What's poppin', crew?",1
+"Hi mum, how're you?",1
+"Good evening my friend, how are you?",1
+Create a Docker image for a small web app,0
+Hello from the other side of the world,1
+"What's good, my friend?",1
+Hey good lookin,1
+Give me a rhyme for orange,0
+"Good morning, how's it going?",1
+Hi right back at you,1
+What should I cook with leftover rice?,0
+That was funny,0
+Show me how to sort a dictionary by value,0
+"Hey there, happy weekend",1
+Can penguins jump?,0
+A pleasure to meet you both,1
+Let's leave it there,0
+"Well met, traveller",1
+"Greetings, robot friend",1
+Do you support screen readers?,0
+What does the confusion matrix show?,0
+How can I update my billing details?,0
+Tell me when the last bus leaves,0
+Afternoon to you both,1
+What does the double underscore mean in Python?,0
+What's up everyone in here?,1
+Cancel my purchase before it ships,0
+"Hi, first time joining you",1
+"Yooo, good to see you",1
+"How're we doing, team?",1
+Round this to two decimal places,0
+"Hi, write a song about winter",0
+Okay then...,0
+Namaste to all of you,1
+How's it going? Can you take a look at this?,0
+Explain it without jargon,0
+"Hey, what's new in the latest update?",0
+Suggest a dairy-free breakfast,0
+How should I start a formal letter?,0
+"Hey, are you free to meet tomorrow?",0
+Mark the last task as complete,0
+Where can I buy loose tea?,0
+"Hello, sending warm wishes",1
+Whats up bro,1
+How do I run a container as non-root?,0
+Find a beginner's guide to chess,0
+"Hello again, cancel the subscription please",0
+How much flour goes into a basic loaf?,0
+"Welcome aboard, teammate",1
+"Hope you've been well, hello",1
+When should I use a generator instead of a list?,0
+Good morning from my desk,1
+My train was cancelled this morning,0
+"Hi, virtual buddy",1
+Write a friendly reminder about rent,0
+"Hi guys, who invented paper?",0
+Is there a student discount available?,0
+Make a checklist for moving day,0
+Why was my Kubernetes pod evicted?,0
+Thank you for explaining,0
+"Yo, morning fam",1
+I'd like to report a missing street sign,0
+Season's greetings to all,1
+"Hey yourself, friend",1
+How do embeddings capture similarity?,0
+"Hey there, night owls",1
+Who's leading the morning session?,0
+Hello from our whole family,1
+Tell me the latest score,0
+Hey from across the street,1
+"Hi, recommend a quiet cafe",0
+Run the full suite with coverage,0
+Set a timer for twenty minutes,0
+Oh hello there!,1
+Plan five inexpensive dinners,0
+Good afternoon to the committee,1
+Hi everyone on the late shift,1
+Can I pay on delivery?,0
+Hii good evening,1
+"Evening team, what happened to the website?",0
+Sending a friendly hello,1
+"Hey, little one",1
+Almost there now,0
+"Howdy there, partner",1
+Tell me about the history of paper,0
+Can you scale this to six servings?,0
+Hey bestie!,1
+"Morning folks, who's bringing lunch?",0
+"Hey, recommend a book for a teenager",0
+"Hey, can you try again?",0
+"Hey folks, anyone know how to fix a timeout?",0
+"Hello, can you check my punctuation?",0
+Hello to our community,1
+Afternoon all,1
+What does a reverse proxy do?,0
+Do I have to print the ticket?,0
+How do you know that?,0
+"Hi again, friend",1
+Switch me to the monthly plan,0
+This is my first attempt,0
+Run Ruff on a single module,0
+Find flights with no layovers,0
+Find a word that starts and ends with the same letter,0
+Check the grammar in my introduction,0
+Warm greetings from afar,1
+"Hey there, handsome",1
+"Yo there, pal",1
+Please add a break between calls,0
+"Hey, good to catch up again",1
+Please escalate my complaint,0
+"Hi, good to be back",1
+Does the hotel offer airport transfers?,0
+How does DNS resolve a name?,0
+The group chat is full of greetings,0
+Tell me more about option two,0
+A warm afternoon greeting,1
+"Hey helper, good morning",1
+A sunny hello,1
+I want to speak with sales,0
+Good evening and welcome in,1
+Is there room for a stroller?,0
+Explain why leaves curl in the heat,0
+"Hi there, any updates?",0
+Hello my dear friend,1
+Salutations to the group,1
+I forgot the answer to my security question,0
+hiii all :),1
+"Hi team, welcome to the meeting",1
+How many people can use a family subscription?,0
+"Hi, how's your day going?",1
+"Hey folks, lovely to be back",1
+"Evening all, how are we doing?",1
+"Hey, explain what you meant",0
+Hello? Anyone able to fix this?,0
+Goodbye and good luck,0
+What causes a lunar eclipse?,0
+"Happy Monday, everyone!",1
+"What's up, champ?",1
+"Right, back to work",0
+How is glass recycled?,0
+"Hiya, good to see ya",1
+What is a good chunk size for retrieval?,0
+Compare tuples and named tuples,0
+Can you make the answer shorter?,0
+"Hey pal, what's the longest river?",0
+"Hi, my screen is frozen",0
+Happy Friday afternoon,1
+Can I classify text with no neural network?,0
+I greeted my neighbours on the stairs,0
+Hiiii :),1
+Make a quiz about ancient Rome,0
+Can an LLM return structured JSON?,0
+"Hello, my favourite human",1
+"Hi gang, how are we?",1
+How are you these days?,1
+Show me walking directions from the park,0
+How's life out your way?,1
+I need help reading a bar graph,0
+A little hello from me,1
+"What's cooking, good looking?",1
+How do I register for the evening workshop?,0
+"Bye for now, everyone",0
+Why is my internet slow at night?,0
+What documents do I need at check-in?,0
+My order says delivered but nothing arrived,0
+"Hey there, how hot should the oven be?",0
+A quick hi from the airport,1
+How have you been keeping?,1
+"Hi, happy new year",1
+Hey how are you doing on the report?,0
+Hello to everyone joining,1
+"Hi there, dropping by to say hi",1
+She never says hello back,0
+How do I measure tail latency?,0
+"Hello, a quick wave",1
+heyya can u send directions,0
+"Hi, explain the error on line seven",0
+Not what I expected,0
+I can't join the video call,0
+"Heyy guys, how's everyone",1
+A friendly wave to you,1
+Greetings to the board,1
+"Hey, just checking in to say hello",1
+Hello from a new member,1
+"Cheers, that helped",0
+HELLO my camera won't start,0
+Good afternoon and welcome aboard,1
+Good evening from the hills,1
+What happens during garbage collection?,0
+"Hey, how've you been?",1
+"Good afternoon, dear friends",1
+"How's it going, everyone listening?",1
+I'm not sure about this,0
+Hello to both of you,1
+Hiii i need help with homework,0
+"Hey, neighbours!",1
+Can you check my schedule for conflicts?,0
+"Good morning, why do we dream?",0
+Could you send it again?,0
+Hi to the people on the call,1
+Hello to you as well,1
+Is a Docker tag immutable?,0
+Help me pick a wall colour,0
+A hearty good day,1
+"Hi, is my trial still active?",0
+Where should I plant basil?,0
+What is the opposite of generous?,0
+What's the formal greeting in a business letter?,0
+Move the meeting to next week,0
+Good morning and happy Sunday,1
+Hi there this afternoon,1
+Help me solve this equation,0
+Catch a file permission error in Python,0
+Hey hi!,1
+"Good morning, glad we could meet",1
+"Much appreciated, really",0
+What is the minimum order value?,0
+"Hello, coding club",1
+How's life treating you lately?,1
+Write a recursive directory walker,0
+Docker can't locate the compose file,0
+"Hello, been a long time",1
+Can we change the subject?,0
+Hiya matey!,1
+Hello from sunny skies,1
+How do AWS regions differ from availability zones?,0
+How do I stop onions from sticking?,0
+What is the square root of eighty-one?,0
+"Hey guys, are dogs allowed inside?",0
+Until we meet again,0
+Morning from the coast,1
+"Heya, bright eyes",1
+Where did my downloads go?,0
+How do I share a photo album?,0
+How do I parse a CSV with quoted fields?,0
+Calculate the total after tax,0
+"Evening mate, how's things?",1
+Which planets have rings?,0
+What a joy to see you,1
+"Hey, show me the bus timetable",0
+How do I share my location temporarily?,0
+Hi can you help with my Git conflict?,0
+Hiyaaa,1
+"Hey there, good morning to you",1
+Give this project a catchy name,0
+Explain CloudWatch log retention,0
+"Hi there, how is the migration going?",0
+"Howdy partner, got a recipe for soup?",0
+Draft a welcome note for new staff,0
+What happens if I miss a payment?,0
+"Good morning, register me for the event",0
+Is the community centre open now?,0
+"Hey y'all, good afternoon",1
+"Hi there, neighbour",1
+What's the weather like up north?,0
+Send the notes to the whole team,0
+What's taking up all my storage?,0
+"Hey, I want to file a complaint",0
+"Hello, nice to connect at last",1
+"Hey team, good to have you here",1
+Heyy my parcel is late,0
+All good with you?,1
+I can't find the chat history,0
+How many working days are left this year?,0
+What is a service mesh?,0
+"Hey there, fellow gamers",1
+There's a product missing from my box,0
+Works for me!,0
+"Good to see you, friend!",1
+"Hey, good to see you",1
+What does a multistage build do?,0
+"Yo yo, what's happening?",1
+"Hi, do I need a visa?",0
+Show how to pin a dependency with uv,0
+A cordial hello to everyone,1
+My account keeps signing out,0
+"Hello, when will this be delivered?",0
+"Hi bot, translate this for me",0
+"Hey fam, how's it going?",1
+Nice running into you here,1
+Sorry about the confusion,0
+"Hey folks, welcome back",1
+Block my calendar for lunch,0
+List greetings in five languages,0
+"Hi, lovely to see you",1
+"Oh dear, not again",0
+Cancel the evening class,0
+Please check the status of my parcel,0
+"Beautiful morning, hello all",1
+Glad you could join us today,1
+Show me how to split data without leakage,0
+"Hi support, I lost access to my profile",0
+"Hiya, lovely people",1
+"Hello, this link doesn't work",0
+"What's happening, folks?",1
+Talk to you next week,0
+Hi what next,0
+"Hey, my order has the wrong address",0
+How do I paginate a REST response?,0
+"Welcome in, folks",1
+"Good evening, friends and family",1
+Hello on this lovely Sunday,1
+Why are sunsets red sometimes?,0
+"Morning, sunshine!",1
+Good afternoon from my end,1
+Is good afternoon capitalized in a title?,0
+Give me a more professional alternative to hey,0
+Is there a manual I can read offline?,0
+"Hey there, welcome in",1
+I need a new verification code,0
+Who built the first steam engine?,0
+"Hey, help me write a thank-you note",0
+Hola amigo!,1
+Can you plan a rainy day itinerary?,0
+What time does recycling get collected?,0
+How can I schedule a nightly backup?,0
+"Afternoon, nice to see you",1
+Good mornin everyone,1
+What's the smallest ocean called?,0
+Good afternoon! Could you check this charge?,0
+Fancy meeting you again,1
+Please explain the late fee,0
+My headphones won't pair,0
+How much will the whole trip cost?,0
+How's your morning so far?,1
+"Morning, give me a few headline ideas",0
+"Good morning, madam",1
+Hello again! Generate a JSON example,0
+What is your cancellation policy?,0
+"Hey, thought I'd pop in and say hi",1
+Good to see the gang again,1
+Find the typo in the subject line,0
+Hey! Is parking free here?,0
+"Hey bot, what's up?",1
+Can Lambda process a queue in batches?,0
+Wishing you a good morning,1
+How do I archive old objects in S3?,0
+"Good morning, colleagues",1
+Please answer with a number,0
+"Hello from the airport, where's the shuttle?",0
+G'morning world,1
+A big hello to you,1
+"Good night folks, sleep well",0
+"Good afternoon, postpone today's interview",0
+Good to make your acquaintance,1
+Can we meet earlier than planned?,0
+How do I connect a second monitor?,0
+Hi folks 👋,1
+Good morning and happy spring,1
+"Heyy, how do i log out",0
+Nice to meet everyone here,1
+"Hi, glad you're back with us",1
+A very good evening indeed,1
+Do these come in a smaller size?,0
+Tell me a fun fact about birds,0
+Book a taxi for tomorrow morning,0
+"Good day, I have a question about fees",0
+Maybe some other time,0
+Find instructions for the first setup,0
+"Good afternoon everyone, please take your seats",0
+"What's up, roomie?",1
+"Hello friend, what day is it today?",0
+Helloooo world 👋,1
+"Hello, I'd like a return label",0
+Why is my lockfile out of sync?,0
+"Good evening, order a small pizza",0
+How do I mock the clock in pytest?,0
+Can I bring my dog on board?,0
+How often do succulents need water?,0
+Add apples to the shopping list,0
+Explain Python slicing with negative indices,0
+G'day to you all,1
+Set my alarm for sunrise,0
+I need to talk to a human agent,0
+Can I volunteer at the book fair?,0
+How's everything on your end?,1
+Evening everybody 👋,1
+What is the best way to clean a skillet?,0
+Good morning to you both,1
+How can I recover my saved items?,0
+"Heya, how do bees communicate?",0
+Mornin' folks,1
+Show changes between two branches,0
+What is the purpose of a decorator?,0
+Long time no chat,1
+"Hello out there, how are you?",1
+"Well, look who's here!",1
+"Greetings, captain",1
+"Hello again, how's everything?",1
+"Hi, how have sales been this week?",0
+Hello my friends,1
+Write a short invitation for a picnic,0
+"Hi there bot, how are you?",1
+How can I improve my handwriting?,0
+"Hello there, folks",1
+Is there gluten in barley?,0
+When is the next public holiday?,0
+Wassup folks,1
+"Hi assistant, make me a workout playlist",0
+"Hola, good morning",1
+Greetings! Would you answer in French?,0
+That seems a little odd,0
+Show the events for this cluster,0
+"Hello everyone, what's your favourite city?",0
+"Well done, team!",0
+Hi guys and gals,1
+I want the answer in English,0
+"Oh hi, good afternoon",1
+Shorten this to one sentence,0
+"Hey hey, old friend",1
+"Hey, I need dinner ideas",0
+Is hey appropriate in a work email?,0
+How can I undo a local Git commit?,0
+"Hello there, remind me in an hour",0
+"Hi again, can we go over the plan?",0
+Well hi there,1
+How do I measure retrieval precision?,0
+"Yo, howzit?",1
+Recommend some places to eat near the harbour,0
+Explain merge versus rebase,0
+Nothing else today,0
+That'll do nicely,0
+The word hi appears three times,0
+"Hiya, how much sugar do I need?",0
+My service has no endpoints,0
+"Morning team, is the build green?",0
+The test fixture can't find the model,0
+Please hold my place in the queue,0
+"Evening folks, nice to meet you",1
+"Evening, is the recording available?",0
+"Hello, what can you do for me?",0
+"Morning all, hope you're well",1
+List the deadlines in date order,0
+"Welcome, new friends",1
+How do I store coffee beans?,0
+The sign-up form won't accept my postcode,0
+See you in the morning,0
+"Hi, hope your day's going well",1
+"Hi all, how have things been?",1
+"Good morning, good people",1
+What's a good first instrument to learn?,0
+"Great, it worked",0
+What does the blue symbol mean?,0
+"Hi, price please",0
+"Perfect, thank you so much",0
+What can you help with today?,0
+How are you this fine morning?,1
+A lovely evening to you,1
+"Hey, what's happening with you?",1
+"Good morning, what is a vector store?",0
+Afternoon mate,1
+Turn this list into a table,0
+Write a bedtime story about a lighthouse,0
+"Hey, what's up with you?",1
+How can I reduce Docker build time?,0
+Explain HTTP status code 429,0
+Do plants grow under artificial light?,0
+How can I make the icons bigger?,0
+How early should I get to the station?,0
+My keyboard is typing the wrong letters,0
+Hello there. What is Docker Compose?,0
+Good morning from the garden,1
+What day is the first of next month?,0
+"Nope, still stuck",0
+"Hi devs, run the unit tests",0
+Welcome back to the group,1
+It's quiet in here,0
+Greetings across the miles,1
+How's your day been so far?,1
+Do you deliver on weekends?,0
+His hello sounded rather nervous,0
+What keeps a hot air balloon up?,0
+How do I pronounce rendezvous?,0
+Do I need an appointment to visit?,0
+Pleased to make your acquaintance today,1
+"Hey, my old pal",1
+"Hi all, who has the latest draft?",0
+Can you compare renting with buying?,0
+Welcome to our little corner,1
+"Rise and shine, everyone!",1
+A little wave from home 👋,1
+What does a cartographer do?,0
+"Hello, fellow human",1
+Hiya! Turn the volume up,0
+Sounds like a plan,0
+"Hey, find my nearest library",0
+Glad to meet such a friendly group,1
+"Hi everyone, how's life?",1
+"Good afternoon, where can I watch the game?",0
+Morning! Can you find a coffee shop nearby?,0
+Is it safe to use a mutable default argument?,0
+Hey computer,1
+Hey please find my booking,0
+Greetings to our visitors,1
+What's half of three quarters?,0
+Hi there! Help me sign in,0
+I heard someone shout hey outside,0
+"Hi, sending greetings your way",1
+"Hi folks, bonjour!",1
+The password reset link expired,0
+"Hiya, how goes it?",1
+Looks good so far,0
+"Greetings, how many moons does Mars have?",0
+How long should lentils soak?,0
+"Yo mate, how's life?",1
+What makes an AI model hallucinate?,0
+Find ideas for a small balcony,0
+Morning everyone at home,1
+Replace hello with dear customer,0
+I need directions to the nearest exit,0
+Hang on a moment,0
+"Hey, waving from the office",1
+Can I get a replacement part?,0
+Welcome to our new colleagues,1
+Heyoo!,1
+"Well, good evening to you too",1
+"Heya, what's crackin'?",1
+"Hi there, nice hearing from you",1
+My virtual environment can't find pandas,0
+The receptionist said good morning,0
+Please resend the shipping label,0
+"Okay, got it now",0
+Why is the websocket disconnecting?,0
+"Good afternoon, I hope you're well",1
+Why is the image so large?,0
+I see what you mean,0
+Why is my EC2 instance unreachable?,0
+"Morning team, happy Tuesday",1
+"Hey, morning runners!",1
+"Hello friend, suggest a good movie",0
+"Hello there, great to finally connect",1
+Show me the seating chart,0
+Hi again and welcome,1
+"Morning crew, how are things?",1
+"Hiya, is the morning tour full?",0
+Helo there folks,1
+Turn down the screen brightness,0
+"Hey, good to hear from you",1
+Explain bind mounts and volumes,0
+Compare cosine similarity and dot product,0
+I need a concrete example,0
+Show your reasoning in simple terms,0
+"Hey, can we start now?",0
+"Greetings, friends near and far",1
+What's my next task?,0
+Good morning to our guests,1
+G'day from the city,1
+A warm welcome this evening,1
+I need a snack for the train,0
+Please unlock my profile,0
+"Hello, what's a prime number?",0
+Hullo friends,1
+hi pls change my settings,0
+Hello from the night shift,1
+What are the rules of table tennis?,0
+Hey there 👋 how are you?,1
+My imports work locally but fail in CI,0
+"Knock knock, hello!",1
+"Hey hey, good afternoon",1
+"Hola there, how are you?",1
+"Good afternoon, ladies and gentlemen",1
+I can hear you now,0
+"Happy holidays, friends",1
+"Hello, what can I make with potatoes?",0
+"Hello, fellow volunteers",1
+"Long time, how are things?",1
+Have a lovely evening,0
+Good day and happy Wednesday,1
+"No thanks, I'm good",0
+Hey there can someone call me back,0
+"Ahoy, crew!",1
+Hello my app keeps crashing,0
+"Hi there, what's wrong with my SQL?",0
+Hi from me,1
+What's the purpose of a Kubernetes namespace?,0
+Hi all! My files are gone,0
+"Hello, glad I found you all",1
+Show me the shortcut for undo,0
+Where can I enter a discount code?,0
+"Good day, fellow professionals",1
+Why do some cheeses have holes?,0
+"Sure, go ahead",0
+"Hi, why is my balance negative?",0
+What does hi stand for here?,0
+Hey everyone please join the call,0
+gud morning friends,1
+Divide the budget among six teams,0
+Heya everyone,1
+Can you recommend a mystery novel?,0
+Explain the phrase break a leg,0
+Glad to be introduced,1
+Delighted to meet you all,1
+Hello this fine afternoon,1
+"Hello, how have you been lately?",1
+Hi to the whole team,1
+Which platform serves the express train?,0
+Recover my last draft,0
+"Hi everyone, morning!",1
+Prepare an agenda for the workshop,0
+Does logistic regression need scaled features?,0
+"Good evening, summarize this document",0
+How do clouds form over mountains?,0
+"Afternoon, how goes it?",1
+"Hi friend, what does this phrase mean?",0
+How's it going over there?,1
+"Hello, respected teachers",1
+"Welcome back, everyone",1
+"Hello everyone, new here",1
+"Hey team, please proofread the welcome message",0
+"Hi, it's me again",1
+Good evening to you too,1
+Our team meeting starts with a greeting,0

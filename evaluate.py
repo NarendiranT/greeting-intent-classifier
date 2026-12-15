@@ -81,6 +81,7 @@ def classification(expected: list[str], predicted: list[str]) -> dict:
         label_order=LABELS,
         true_negatives=tn,
         false_positives=fp,
+        false_positive_rate=ratio(fp, tn + fp),
         false_negatives=fn,
         true_positives=tp,
     )
@@ -176,14 +177,6 @@ def main() -> None:
                 and r.recommended_route == "greeting"
             ):
                 failures.append({**e, **r.to_dict()})
-    best = min(
-        comparison,
-        key=lambda s: (
-            s["incorrect_bypasses"],
-            -s["correct_bypasses"],
-            -s["threshold"],
-        ),
-    )
     rows = [{**e, **r.to_dict()} for e, r in zip(examples, baseline, strict=True)]
     report = dict(
         timestamp_utc=datetime.now(UTC).isoformat(),
@@ -196,6 +189,7 @@ def main() -> None:
         classification=scores,
         default_threshold=model.greeting_threshold,
         threshold_comparison=comparison,
+        mean_vocabulary_coverage=mean(r.vocabulary_coverage for r in baseline),
         vocabulary={
             g: summarize(
                 [r for r in rows if coverage_group(r["vocabulary_coverage"]) == g]
@@ -212,14 +206,10 @@ def main() -> None:
             for r in rows
             if r["expected_intent"] == "greeting" and r["recommended_route"] == "rag"
         ],
-        exploratory_recommendation={
-            "threshold": best["threshold"],
-            "criterion": "Minimize incorrect bypasses, then maximize correct bypasses, then prefer the higher threshold.",
-        },
         limitations=[
-            "Small manually authored sample, not representative of production.",
+            "Small synthetic AI-assisted sample, not representative of production.",
             "Normalized matching cannot exclude semantic overlap.",
-            "Threshold selection uses this same sample and requires independent validation.",
+            "Threshold comparisons are exploratory. The default is unchanged.",
             "Group results use the default threshold. Undefined ratios are null.",
         ],
     )
@@ -228,7 +218,6 @@ def main() -> None:
         json.dumps(report, indent=2, allow_nan=False, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print("Exploratory threshold:", best["threshold"])
 
 
 if __name__ == "__main__":

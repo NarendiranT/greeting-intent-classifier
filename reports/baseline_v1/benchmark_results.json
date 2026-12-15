@@ -1,0 +1,69 @@
+{
+  "timestamp_utc": "2026-12-15T12:22:17.440125+00:00",
+  "python": "3.12.7",
+  "operating_system": "Darwin 27.2.0",
+  "architecture": "arm64",
+  "logical_cpus": 12,
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "joblib": "1.6.0",
+    "pandas": "3.1.2"
+  },
+  "model_sha256": "a27f6d517e5ed4d925c3da5503f0d7471790ab2b656af7b7e06a5c4749cd92d7",
+  "evaluation_sha256": "93ad943e25f4f108c339645274dc059d2cf048695c33aa05cf06c6a4e4a7a126",
+  "greeting_threshold": 0.9,
+  "initialization_ms": 0.620167,
+  "single": {
+    "batch_size": 1,
+    "warmup_calls": 20,
+    "measured_calls": 200,
+    "total_messages": 200,
+    "total_ms": 16.225172,
+    "min_ms": 0.076,
+    "max_ms": 0.109375,
+    "mean_ms": 0.08112586,
+    "median_ms": 0.0791045,
+    "p95_ms": 0.093459,
+    "amortized_ms_per_message": 0.08112586000000001,
+    "messages_per_second": 12326.525721884489
+  },
+  "batches": [
+    {
+      "batch_size": 10,
+      "warmup_calls": 3,
+      "measured_calls": 20,
+      "total_messages": 200,
+      "total_ms": 2.73337,
+      "min_ms": 0.124667,
+      "max_ms": 0.152833,
+      "mean_ms": 0.1366685,
+      "median_ms": 0.135708,
+      "p95_ms": 0.149084,
+      "amortized_ms_per_message": 0.01366685,
+      "messages_per_second": 73169.75016188808,
+      "throughput_vs_single": 5.93595890786831
+    },
+    {
+      "batch_size": 50,
+      "warmup_calls": 3,
+      "measured_calls": 20,
+      "total_messages": 1000,
+      "total_ms": 7.400168,
+      "min_ms": 0.353417,
+      "max_ms": 0.388458,
+      "mean_ms": 0.3700084,
+      "median_ms": 0.3694585,
+      "p95_ms": 0.381875,
+      "amortized_ms_per_message": 0.0074001679999999995,
+      "messages_per_second": 135132.06727198625,
+      "throughput_vs_single": 10.962705171017738
+    }
+  ],
+  "timing": "External wall time around predict or predict_batch. Nearest-rank P95 per call. Input preparation, loading, warm-ups and output excluded.",
+  "limitations": [
+    "Local sequential measurements depend on hardware, software, inputs and system load.",
+    "Amortized batch cost is not individual request latency. No concurrency, retrieval or network load tested."
+  ]
+}

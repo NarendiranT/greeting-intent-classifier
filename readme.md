@@ -18,6 +18,10 @@
 
 </div>
 
+**Local experiment only.** The new data and model are pending organizational
+clearance and human review. See [provenance and usage rights](DATASET.md)
+before sharing this repository, its reports or a container image.
+
 ## Overview
 
 A lightweight machine learning model designed to classify
@@ -152,6 +156,8 @@ greeting-intent-classifier/
 ├── models/
 │   └── greeting_pipeline.joblib
 ├── reports/
+│   ├── baseline_v1/
+│   ├── model_comparison.json
 │   ├── benchmark_results.json
 │   ├── dataset_quality.json
 │   └── model_evaluation.json
@@ -166,6 +172,7 @@ greeting-intent-classifier/
 ├── .dockerignore
 ├── .gitignore
 ├── .python-version
+├── DATASET.md
 ├── Dockerfile
 ├── LICENSE
 ├── benchmark.py
@@ -387,29 +394,19 @@ missing. Whitespace-only sentences count as blank. Missing columns,
 missing or invalid values, conflicting labels, absent classes and splits
 that cannot represent both classes in both partitions block training.
 
-All 346 original records passed the field checks. Sentence lengths ranged
-from 3 to 68 characters and averaged 18.24, measured on the original text
-of valid rows before deduplication.
+The [new training CSV](greeting_dataset.csv) contains 1,000 usable AI-assisted
+messages. There are 400 pure greetings and 600 non-greetings (300 general,
+150 mixed, 100 technical and 50 conversational). Standalone social check-ins
+count as greetings. A substantive request always takes precedence. See
+[DATASET.md](DATASET.md) for the full policy and data review.
 
-- Exact duplicates count complete repeated rows beyond the first (50).
-- Normalized groups count distinct comparison keys occurring more than
-  once among valid rows (50). These counts describe overlapping records.
-- Keys use Unicode NFC, case folding and whitespace trimming and collapsing.
-  Punctuation stays intact. The model receives the original first sentence
-  for each same-label group. This removes 50 rows in memory only.
-- No keys had conflicting labels. If a conflict occurs, review the key and
-  labels in the report before retraining. The validator never chooses a label.
-
-| Stage | Non-greeting (0) | Greeting (1) | Majority / minority |
-|---|---:|---:|---:|
-| Original | 175 (50.58%) | 171 (49.42%) | 1.023 |
-| Deduplicated | 145 (48.99%) | 151 (51.01%) | 1.041 |
-
-Any unequal class counts trigger an informational warning so even small
-differences are visible. Training uses the observed distribution unchanged.
-The stratified split produced 236 training and 60 testing rows. The
-intersection of their normalized sentence sets was empty. Any shared
-key stops training before the pipeline is fitted.
+Validation found no missing, blank or invalid fields, conflicting labels,
+exact duplicates or normalized duplicate groups. The 1.5 majority/minority
+ratio raises an informational warning. Training preserves those proportions.
+NFC normalization, case folding and whitespace collapsing serve comparison
+only. Same-label duplicates keep their first original text in memory.
+Conflicting labels stop training. The 800 training and 200 held-out rows
+shared zero normalized sentences.
 
 ## Docker and Docker Compose
 
@@ -525,11 +522,11 @@ Observed output for `--text "Hello"` (timing varies)
 
 ```text
 [1] 'Hello'  |  greeting (1) → rag (low_greeting_probability)
-    Confidence 88.49% · Greeting 88.49% · Non-greeting 11.51% · Threshold 90.00%
-    Coverage 100.00% · Unknown False · Low confidence True · 0.3043 ms
+    Confidence 67.22% · Greeting 67.22% · Non-greeting 32.78% · Threshold 90.00%
+    Coverage 100.00% · Unknown False · Low confidence True · 0.2764 ms
 ```
 
-At 0.85 the same message routes to greeting. Its predicted label and
+At 0.85 the same message still routes to RAG. Its predicted label and
 probabilities stay unchanged. Use one mode per invocation. Interactive
 mode reuses the model and accepts `/help`, `/quit`, `/exit` or EOF.
 `--json` writes a single object, an ordered batch array or one JSON
@@ -561,6 +558,8 @@ Confidence measures the predicted class probability. Only fully recognized
 greetings meeting the greeting probability threshold qualify for the
 greeting route. The threshold is unoptimized and probabilities may be
 uncalibrated.
+
+These UI screenshots show the historical model. Current scores differ.
 
 ![Single prediction and probability comparison](assets/single.png)
 
@@ -616,16 +615,16 @@ to JSON. Timing varies between calls.
   "text": "Hello",
   "predicted_label": 1,
   "intent": "greeting",
-  "confidence": 0.8848712672037097,
-  "greeting_probability": 0.8848712672037097,
-  "non_greeting_probability": 0.11512873279629032,
+  "confidence": 0.6721624474808655,
+  "greeting_probability": 0.6721624474808655,
+  "non_greeting_probability": 0.3278375525191345,
   "greeting_threshold": 0.9,
   "is_low_confidence": true,
   "is_out_of_vocabulary": false,
   "vocabulary_coverage": 1.0,
   "recommended_route": "rag",
   "routing_reason": "low_greeting_probability",
-  "inference_latency_ms": 0.235292
+  "inference_latency_ms": 0.227333
 }
 ```
 
@@ -664,7 +663,7 @@ Calibration and threshold optimization remain future work.
 Coverage counts occurrences of known features divided by all occurrences
 from the fitted CountVectorizer analyzer, including repeats. For example,
 `Hello Hello xyzabc123` had coverage 2/3 despite greeting probability
-0.9364. No analyzed features gives zero coverage. Partial coverage alone
+0.8785. No analyzed features gives zero coverage. Partial coverage alone
 does not establish intent.
 
 The first matching rule determines the recommendation. Routing uses full
@@ -690,118 +689,118 @@ time does not measure an individual request or establish production performance.
 
 | Input | Model intent | Greeting probability | Coverage | Route |
 |---|---|---:|---:|---|
-| Hello | greeting | 0.8849 | 100% | rag |
-| Good morning | greeting | 0.8832 | 100% | rag |
-| Explain Docker | greeting | 0.8006 | 0% | rag |
-| Hello, what is Python? | non_greeting | 0.4173 | 75% | rag |
-| Hello, good morning! | greeting | 0.9354 | 100% | greeting |
+| Hello | greeting | 0.6722 | 100% | rag |
+| Good morning | greeting | 0.7714 | 100% | rag |
+| Explain Docker | non_greeting | 0.1057 | 100% | rag |
+| Hello, what is Python? | non_greeting | 0.0885 | 100% | rag |
+| Hello, good morning! | greeting | 0.9225 | 100% | greeting |
 
 ## Model Evaluation
 
-### Independent messages
+Run from the repository root. Training overwrites the local model. The
+last two commands refresh the current reports. The historical archive
+and paired comparison are snapshots of this experiment.
 
-Run `uv run --locked python evaluate.py` to regenerate the
-[model evaluation report](reports/model_evaluation.json) without training.
+```bash
+uv run --locked python dataset_validator.py
+uv run --locked python trainer.py
+uv run --locked python evaluate.py
+LOG_LEVEL=INFO uv run --locked python benchmark.py
+```
 
-The [50 AI-assisted evaluation messages](data/evaluation_dataset.csv) were
-labeled before scoring. Only pure salutations count as greetings.
-A greeting followed by a request still needs an answer. Validation found
-zero normalized duplicates and zero matches against all 346 training CSV
-rows. Paraphrases can still overlap. This sample does not represent
-production traffic.
+### Internal holdout
 
-| Category | Messages | Correct classifications |
+The unchanged stratified split (seed 42) left 80 greetings and 120
+non-greetings for testing. Accuracy was 89.50%, greeting precision 84.71%,
+recall 90.00% and F1 87.27%. The confusion matrix was
+`[[107, 13], [8, 72]]`. All matrices below use actual rows and predicted
+columns in non-greeting, greeting order.
+
+### Frozen synthetic challenge
+
+The [100 external cases](data/evaluation_dataset.csv) were labeled and
+frozen before training or scoring. They share no normalized sentences
+with either training CSV or the earlier 50 cases. Both new splits were
+written in the same AI session, so shared phrasing and style remain possible.
+
+[Paired comparison](reports/model_comparison.json) ·
+[Replacement evaluation](reports/model_evaluation.json)
+
+| Same 100 cases | Original | Replacement |
 |---|---:|---:|
-| Pure greetings | 15 | 15 |
-| Questions and requests | 15 | 7 |
-| Mixed greetings and requests | 10 | 5 |
-| Unfamiliar terminology | 5 | 0 |
-| Conversational non-greetings | 5 | 0 |
+| Accuracy | 56.00% | 91.00% |
+| Greeting precision | 39.71% | 83.87% |
+| Greeting recall | 90.00% | 86.67% |
+| Greeting F1 | 55.10% | 85.25% |
+| False positives among 70 non-greetings | 41 (58.57%) | 5 (7.14%) |
+| Confusion matrix | [[29, 41], [3, 27]] | [[65, 5], [4, 26]] |
+| Mean vocabulary coverage | 50.85% | 79.54% |
+| Complete / partial / unknown | 3 / 92 / 5 | 37 / 63 / 0 |
+| Vocabulary size | 427 | 1,233 |
+| Model bytes | 9,488 | 25,680 |
 
-Accuracy was **54.00%**. With greeting as the positive class, precision
-was 39.47%, recall 100% and F1 56.60%. The confusion matrix was
-`[[12, 23], [0, 15]]` (actual rows, predicted columns, non-greeting first).
-The classifier labeled 23 of 35 non-greetings as greetings.
+The replacement correctly classified 26/30 greetings, 25/25 general
+messages, 16/20 mixed requests, 15/15 technical queries and 9/10
+conversational cases. It corrected the overall tendency to overpredict
+greetings on this sample at the cost of one more missed greeting.
+Complete coverage yielded 35/37 correct and partial coverage 56/63.
+No case had zero coverage, so its accuracy is undefined.
 
-### Routing trade-off
+### Exploratory routing comparison
 
-Predicted intents stayed fixed across thresholds. False bypasses use
-35 actual non-greetings as the denominator. Greeting bypasses use 15
-actual greetings. Overall bypass uses all 50. Route precision uses only
-messages routed to greeting. Undefined rates are JSON `null`.
+All five thresholds produced zero false bypasses out of 70 non-greetings
+for each model. This small sample cannot establish zero production risk.
+The original routed all 100 to RAG at 0.90, making route precision undefined.
+Replacement route precision was 100% at each tested threshold. Only the
+replacement's routes are shown in the last three columns.
 
-| Threshold | Greeting / RAG | False bypass | Greeting bypass | Overall bypass | Route precision |
-|---|---:|---:|---:|---:|---:|
-| 0.70 | 5 / 45 | 0% | 33.33% | 10% | 100% |
-| 0.80 | 3 / 47 | 0% | 20.00% | 6% | 100% |
-| 0.85 | 3 / 47 | 0% | 20.00% | 6% | 100% |
-| 0.90 (default) | 1 / 49 | 0% | 6.67% | 2% | 100% |
-| 0.95 | 0 / 50 | 0% | 0% | 0% | Undefined |
+| Threshold | Original correct bypasses | New correct bypasses / 30 | New RAG | New overall bypass |
+|---|---:|---:|---:|---:|
+| 0.70 | 3 | 21 (70%) | 79 | 21% |
+| 0.80 | 1 | 16 (53.33%) | 84 | 16% |
+| 0.85 | 0 | 12 (40%) | 88 | 12% |
+| 0.90 (default) | 0 | 9 (30%) | 91 | 9% |
+| 0.95 | 0 | 4 (13.33%) | 96 | 4% |
 
-Only six messages had complete vocabulary coverage (6/6 classified
-correctly). Partial coverage yielded 20/37 correct and zero coverage
-yielded 1/7. The coverage guard routed all 44 incomplete cases to RAG.
-For example, “Explain homomorphic encryption.” scored 80.06% greeting
-with no recognized features. Even full coverage cannot guarantee meaning.
+All five classification false positives had partial coverage and went to
+RAG. At the default, 21 genuine greetings also went to RAG. Thresholds
+were observed only. Use a separate development set and fresh final test
+cases for any future tuning.
 
-The default sent 14 genuine greetings to RAG. **0.70 merits further
-testing** because it retained the most greetings among settings tied
-for fewest false bypasses. All five bypasses were correct, but only
-35 non-greetings were tested. Validate on fresh messages before changing
-the default. This sweep does not establish a safe operating threshold.
+### Historical results on other data
 
-### Original held-out split
-
-These results come from the training CSV. The independent sample has a
-different class mix and purpose, so the scores cannot establish improvement
-or regression between model versions.
-
-The training script reports metrics on the held-out test set:
-
-- Training and testing sample counts
-- Class distribution
-- Accuracy
-- Precision, Recall and F1-score (binary averaging,
-  positive class `1` = greeting)
-- Classification report (class-level support)
-- Confusion matrix
-
-Both runs used `random_state=42`. Deduplication changed the held-out
-examples, so the difference cannot establish an improvement in generalization.
-
-| Metric | Original (70 test rows) | Deduplicated (60 test rows) |
-|---|---:|---:|
-| Accuracy | 0.8571 | 0.8667 |
-| Precision | 0.8049 | 0.8286 |
-| Recall | 0.9429 | 0.9355 |
-| F1-score | 0.8684 | 0.8788 |
-
-Deduplicated confusion matrix (actual rows, predicted columns in
-non-greeting, greeting order) is `[[23, 6], [2, 29]]`.
-
-These values come from a small dataset and a single split.
-They are not a guarantee of production performance.
+The [baseline archive](reports/baseline_v1/manifest.json) records the
+original 346 rows, 296 after deduplication, and 86.67% accuracy on that
+60-row holdout. On the [former 50 cases](reports/baseline_v1/model_evaluation.json)
+accuracy was 54%, precision 39.47%, recall 100% and F1 56.60%. There were
+23/35 false positives, 0/35 false bypasses and 1/15 greeting bypasses at
+0.90. These figures describe different inputs and are excluded from the
+paired comparison.
 
 ## Performance Benchmark
 
-Run `uv run --locked python benchmark.py` to regenerate the
-[local benchmark report](reports/benchmark_results.json). External timing
-covers complete public prediction calls, including validation and result
-creation. Model initialization took 0.620 ms separately. The benchmark
-cycles through the evaluation messages, with 20 warm-ups then 200 single
-calls and 3 warm-ups then 20 measured calls per batch size.
+[Local benchmark](reports/benchmark_results.json) ·
+[Historical benchmark](reports/baseline_v1/benchmark_results.json)
 
-| Messages per call | Mean ms | Median ms | P95 ms | Mean ms/message | Messages/s |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 0.0811 | 0.0791 | 0.0935 | 0.0811 | 12,327 |
-| 10 | 0.1367 | 0.1357 | 0.1491 | 0.0137 | 73,170 |
-| 50 | 0.3700 | 0.3695 | 0.3819 | 0.0074 | 135,132 |
+Both models used the same frozen message cycle, INFO logging, Python 3.12.7,
+scikit-learn 1.6.1 and 12-logical-CPU arm64 Mac. Initialization took 0.623 ms
+for the original and 1.366 ms for the replacement, separately from inference.
 
-Median and nearest-rank P95 measure entire calls. Mean cost per message
-is amortized. Throughput divides total messages by total measured time.
-This short sequential run used Python 3.12.7 on arm64 macOS. Hardware,
-software, message lengths and system load affect results. Production
-concurrency, networking and retrieval were outside the measurement.
+| Model / batch size | Mean ms | Median ms | P95 ms | Mean ms/message | Messages/s |
+|---|---:|---:|---:|---:|---:|
+| Original / 1 | 0.0829 | 0.0809 | 0.0945 | 0.0829 | 12,056 |
+| Replacement / 1 | 0.0883 | 0.0816 | 0.1130 | 0.0883 | 11,319 |
+| Original / 10 | 0.1565 | 0.1638 | 0.1755 | 0.0156 | 63,917 |
+| Replacement / 10 | 0.1435 | 0.1412 | 0.1635 | 0.0143 | 69,707 |
+| Original / 50 | 0.3743 | 0.3751 | 0.3958 | 0.0075 | 133,594 |
+| Replacement / 50 | 0.4264 | 0.4072 | 0.5434 | 0.0085 | 117,249 |
+
+External timing covered 200 single calls after 20 warm-ups and 20 batches
+after three warm-ups per size. Median and nearest-rank P95 measure complete
+calls. Batch cost per message is amortized. These short in-process runs
+depend on hardware and load. They measure neither network latency nor LLM
+cost savings. The earlier 50-message workload had 0.0935 ms single P95
+and 10.96× batch-50 throughput relative to its own single calls.
 
 ## Limitations
 
@@ -810,11 +809,8 @@ concurrency, networking and retrieval were outside the measurement.
 - Unseen vocabulary may affect predictions.
 - Normalized matching can miss paraphrases, punctuation variants and
   other near-duplicates. Semantic overlap may remain across partitions.
-- Some non-greeting questions (for example,
-  "How does vector search work?") can be classified as
-  greetings.
-- Mixed greeting and question messages require
-  additional evaluation.
+- Four mixed requests were mistaken for greetings on the new challenge.
+  Additional testing on independently reviewed traffic is needed.
 
 ## License
 
@@ -831,24 +827,12 @@ reports, images and third-party materials. Their reuse terms are separate.
 
 ### Data and model provenance
 
-- **Training data.** [The original CSV](greeting_dataset.csv) entered Git as
-  `traingingdata.csv` in `dd15155` and was renamed without changes in
-  `47401c6`. The maintainer compiled the CSV using some sentences from
-  freely accessible internet sources. The specific sources, licenses,
-  required credits and redistribution permissions remain unverified.
-  You can train on your own appropriately licensed data using the schema above.
-- **Evaluation data.** The [50 evaluation cases](data/evaluation_dataset.csv)
-  were drafted with AI assistance for this project and labeled before
-  scoring (`7b5d828`). No separate reuse terms have been confirmed.
-- **Model.** [The trainer](trainer.py) saves a fitted CountVectorizer and
-  LogisticRegression pipeline in [Joblib format](models/greeting_pipeline.joblib).
-  Licensing the training code does not settle rights to distribute the
-  weights and learned vocabulary. The artifact's license and redistribution
-  rights remain unverified. Only load trusted Joblib files.
-
-Confirm the data and model rights before promoting or redistributing the
-full repository or the Docker image that bundles the model. Check reports
-that reproduce example messages, documentation and visual assets separately.
+[DATASET.md](DATASET.md) describes the AI-assisted CSVs, labeling policy,
+historical Git exposure and review requirements. Only local experimentation
+is authorized. CC BY 4.0 for the two new datasets and MIT for the new
+pipeline are intended future terms, pending clearance. No new public grant
+is made for these materials or reports. The old internet-sourced training
+examples and artifacts remain in Git history with unresolved rights.
 
 ### Third-party software
 

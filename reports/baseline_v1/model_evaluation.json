@@ -1,0 +1,200 @@
+{
+  "timestamp_utc": "2026-12-15T12:22:16.637298+00:00",
+  "model_sha256": "a27f6d517e5ed4d925c3da5503f0d7471790ab2b656af7b7e06a5c4749cd92d7",
+  "evaluation_sha256": "93ad943e25f4f108c339645274dc059d2cf048695c33aa05cf06c6a4e4a7a126",
+  "dataset_size": 50,
+  "category_distribution": {
+    "pure_greeting": 15,
+    "non_greeting": 15,
+    "mixed_intent": 10,
+    "unfamiliar_vocabulary": 5,
+    "conversational": 5
+  },
+  "class_distribution": {
+    "greeting": 15,
+    "non_greeting": 35
+  },
+  "normalized_overlap_count": 0,
+  "normalized_duplicate_count": 0,
+  "classification": {
+    "positive_class": "greeting",
+    "accuracy": 0.54,
+    "precision": 0.39473684210526316,
+    "recall": 1.0,
+    "f1": 0.5660377358490566,
+    "confusion_matrix": [
+      [
+        12,
+        23
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "label_order": [
+      "non_greeting",
+      "greeting"
+    ],
+    "true_negatives": 12,
+    "false_positives": 23,
+    "false_negatives": 0,
+    "true_positives": 15
+  },
+  "default_threshold": 0.9,
+  "threshold_comparison": [
+    {
+      "threshold": 0.7,
+      "total": 50,
+      "actual_greetings": 15,
+      "actual_non_greetings": 35,
+      "routed_to_greeting": 5,
+      "routed_to_rag": 45,
+      "correct_bypasses": 5,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 10,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.3333333333333333,
+      "overall_bypass_rate": 0.1,
+      "greeting_route_precision": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "total": 50,
+      "actual_greetings": 15,
+      "actual_non_greetings": 35,
+      "routed_to_greeting": 3,
+      "routed_to_rag": 47,
+      "correct_bypasses": 3,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 12,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.2,
+      "overall_bypass_rate": 0.06,
+      "greeting_route_precision": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "total": 50,
+      "actual_greetings": 15,
+      "actual_non_greetings": 35,
+      "routed_to_greeting": 3,
+      "routed_to_rag": 47,
+      "correct_bypasses": 3,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 12,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.2,
+      "overall_bypass_rate": 0.06,
+      "greeting_route_precision": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "total": 50,
+      "actual_greetings": 15,
+      "actual_non_greetings": 35,
+      "routed_to_greeting": 1,
+      "routed_to_rag": 49,
+      "correct_bypasses": 1,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 14,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.06666666666666667,
+      "overall_bypass_rate": 0.02,
+      "greeting_route_precision": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "total": 50,
+      "actual_greetings": 15,
+      "actual_non_greetings": 35,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 50,
+      "correct_bypasses": 0,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 15,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.0,
+      "overall_bypass_rate": 0.0,
+      "greeting_route_precision": null
+    }
+  ],
+  "vocabulary": {
+    "complete": {
+      "count": 6,
+      "average_coverage": 1.0,
+      "accuracy": 1.0,
+      "routed_to_greeting": 1,
+      "routed_to_rag": 5,
+      "incorrect_bypasses": 0
+    },
+    "partial": {
+      "count": 37,
+      "average_coverage": 0.5202702702702703,
+      "accuracy": 0.5405405405405406,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 37,
+      "incorrect_bypasses": 0
+    },
+    "none": {
+      "count": 7,
+      "average_coverage": 0.0,
+      "accuracy": 0.14285714285714285,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 7,
+      "incorrect_bypasses": 0
+    }
+  },
+  "categories": {
+    "pure_greeting": {
+      "count": 15,
+      "average_coverage": 0.7033333333333334,
+      "accuracy": 1.0,
+      "routed_to_greeting": 1,
+      "routed_to_rag": 14,
+      "incorrect_bypasses": 0
+    },
+    "non_greeting": {
+      "count": 15,
+      "average_coverage": 0.43063492063492065,
+      "accuracy": 0.4666666666666667,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 15,
+      "incorrect_bypasses": 0
+    },
+    "mixed_intent": {
+      "count": 10,
+      "average_coverage": 0.6257142857142857,
+      "accuracy": 0.5,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 10,
+      "incorrect_bypasses": 0
+    },
+    "unfamiliar_vocabulary": {
+      "count": 5,
+      "average_coverage": 0.10666666666666666,
+      "accuracy": 0.0,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 5,
+      "incorrect_bypasses": 0
+    },
+    "conversational": {
+      "count": 5,
+      "average_coverage": 0.29,
+      "accuracy": 0.0,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 5,
+      "incorrect_bypasses": 0
+    }
+  },
+  "exploratory_recommendation": {
+    "threshold": 0.7,
+    "criterion": "Minimize incorrect bypasses, then maximize correct bypasses, then prefer the higher threshold."
+  },
+  "limitations": [
+    "Small manually authored sample, not representative of production.",
+    "Normalized matching cannot exclude semantic overlap.",
+    "Threshold selection uses this same sample and requires independent validation.",
+    "Group results use the default threshold. Undefined ratios are null."
+  ]
+}

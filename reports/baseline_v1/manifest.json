@@ -1,0 +1,27 @@
+{
+  "commit": "7a2a345c5bddd81fe57f50af697c1404c4b0e8af",
+  "sha256": {
+    "greeting_dataset.csv": "308b01aedddab4c6bd49cba7017d9f4256f94c36ae0fa1c81ef3b4302d5ee662",
+    "data/evaluation_dataset.csv": "93ad943e25f4f108c339645274dc059d2cf048695c33aa05cf06c6a4e4a7a126",
+    "models/greeting_pipeline.joblib": "a27f6d517e5ed4d925c3da5503f0d7471790ab2b656af7b7e06a5c4749cd92d7",
+    "reports/benchmark_results.json": "53d2877184e5a836fc71fefcf7cdf524529ca4accc3bc83cd4186e314bfa1c7f",
+    "reports/dataset_quality.json": "e7414661c7cbf384911bcb15dff41d043b1bf4cfe43060d5911d0bf5dab9c847",
+    "reports/model_evaluation.json": "d1d8de079b9a17ee374ecf922b80dba43e63535f57fb4a21caa1a6f9503a77cb",
+    "uv.lock": "b5eda57d2185a65c474fea39f6d7cedfe8a9c2f3cdf4cac45fa7c62ded0dcb40"
+  },
+  "held_out": {
+    "source": "readme.md at baseline commit, deduplicated split",
+    "accuracy": 0.8667,
+    "confusion_matrix": [
+      [
+        23,
+        6
+      ],
+      [
+        2,
+        29
+      ]
+    ]
+  },
+  "notes": "Historical 50-message evaluation. Example-level arrays omitted. Hashes refer to original files before redaction."
+}

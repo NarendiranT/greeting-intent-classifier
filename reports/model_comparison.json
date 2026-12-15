@@ -1,0 +1,574 @@
+{
+  "baseline_commit": "7a2a345c5bddd81fe57f50af697c1404c4b0e8af",
+  "evaluation_sha256": "248045117ae7a790ae07045ed0b258020486cbd168225ee2110cb72e7669efa0",
+  "evaluation_size": 100,
+  "default_threshold": 0.9,
+  "original": {
+    "model_sha256": "a27f6d517e5ed4d925c3da5503f0d7471790ab2b656af7b7e06a5c4749cd92d7",
+    "training_sha256": "308b01aedddab4c6bd49cba7017d9f4256f94c36ae0fa1c81ef3b4302d5ee662",
+    "original_records": 346,
+    "usable_records": 296,
+    "fit_records": 236,
+    "classification": {
+      "positive_class": "greeting",
+      "accuracy": 0.56,
+      "precision": 0.39705882352941174,
+      "recall": 0.9,
+      "f1": 0.5510204081632653,
+      "confusion_matrix": [
+        [
+          29,
+          41
+        ],
+        [
+          3,
+          27
+        ]
+      ],
+      "label_order": [
+        "non_greeting",
+        "greeting"
+      ],
+      "true_negatives": 29,
+      "false_positives": 41,
+      "false_positive_rate": 0.5857142857142857,
+      "false_negatives": 3,
+      "true_positives": 27
+    },
+    "default_routing": {
+      "threshold": 0.9,
+      "total": 100,
+      "actual_greetings": 30,
+      "actual_non_greetings": 70,
+      "routed_to_greeting": 0,
+      "routed_to_rag": 100,
+      "correct_bypasses": 0,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 30,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.0,
+      "overall_bypass_rate": 0.0,
+      "greeting_route_precision": null
+    },
+    "threshold_comparison": [
+      {
+        "threshold": 0.7,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 3,
+        "routed_to_rag": 97,
+        "correct_bypasses": 3,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 27,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.1,
+        "overall_bypass_rate": 0.03,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 1,
+        "routed_to_rag": 99,
+        "correct_bypasses": 1,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 29,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.03333333333333333,
+        "overall_bypass_rate": 0.01,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 100,
+        "correct_bypasses": 0,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 30,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.0,
+        "overall_bypass_rate": 0.0,
+        "greeting_route_precision": null
+      },
+      {
+        "threshold": 0.9,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 100,
+        "correct_bypasses": 0,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 30,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.0,
+        "overall_bypass_rate": 0.0,
+        "greeting_route_precision": null
+      },
+      {
+        "threshold": 0.95,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 100,
+        "correct_bypasses": 0,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 30,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.0,
+        "overall_bypass_rate": 0.0,
+        "greeting_route_precision": null
+      }
+    ],
+    "vocabulary": {
+      "complete": {
+        "count": 3,
+        "average_coverage": 1.0,
+        "accuracy": 1.0,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 3,
+        "incorrect_bypasses": 0
+      },
+      "partial": {
+        "count": 92,
+        "average_coverage": 0.5201345755693582,
+        "accuracy": 0.5434782608695652,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 92,
+        "incorrect_bypasses": 0
+      },
+      "none": {
+        "count": 5,
+        "average_coverage": 0.0,
+        "accuracy": 0.6,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 5,
+        "incorrect_bypasses": 0
+      }
+    },
+    "mean_vocabulary_coverage": 0.5085238095238095,
+    "categories": {
+      "pure_greeting": {
+        "count": 30,
+        "average_coverage": 0.6597222222222222,
+        "accuracy": 0.9,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 30,
+        "incorrect_bypasses": 0
+      },
+      "non_greeting": {
+        "count": 25,
+        "average_coverage": 0.45357142857142857,
+        "accuracy": 0.56,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 25,
+        "incorrect_bypasses": 0
+      },
+      "mixed_intent": {
+        "count": 20,
+        "average_coverage": 0.5346428571428571,
+        "accuracy": 0.4,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 20,
+        "incorrect_bypasses": 0
+      },
+      "unfamiliar_vocabulary": {
+        "count": 15,
+        "average_coverage": 0.3607936507936508,
+        "accuracy": 0.3333333333333333,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 15,
+        "incorrect_bypasses": 0
+      },
+      "conversational": {
+        "count": 10,
+        "average_coverage": 0.36166666666666664,
+        "accuracy": 0.2,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 10,
+        "incorrect_bypasses": 0
+      }
+    },
+    "benchmark": {
+      "timestamp_utc": "2026-12-15T13:51:15.168477+00:00",
+      "python": "3.12.7",
+      "operating_system": "Darwin 27.2.0",
+      "architecture": "arm64",
+      "logical_cpus": 12,
+      "versions": {
+        "scikit-learn": "1.6.1",
+        "numpy": "2.4.6",
+        "scipy": "1.15.3",
+        "joblib": "1.6.0",
+        "pandas": "3.1.2"
+      },
+      "logging_level": "INFO",
+      "model_bytes": 9488,
+      "vocabulary_size": 427,
+      "model_sha256": "a27f6d517e5ed4d925c3da5503f0d7471790ab2b656af7b7e06a5c4749cd92d7",
+      "evaluation_sha256": "248045117ae7a790ae07045ed0b258020486cbd168225ee2110cb72e7669efa0",
+      "greeting_threshold": 0.9,
+      "initialization_ms": 0.622833,
+      "single": {
+        "batch_size": 1,
+        "warmup_calls": 20,
+        "measured_calls": 200,
+        "total_messages": 200,
+        "total_ms": 16.589756,
+        "min_ms": 0.077417,
+        "max_ms": 0.173125,
+        "mean_ms": 0.08294878,
+        "median_ms": 0.08089550000000001,
+        "p95_ms": 0.094459,
+        "amortized_ms_per_message": 0.08294878,
+        "messages_per_second": 12055.632403514554
+      },
+      "batches": [
+        {
+          "batch_size": 10,
+          "warmup_calls": 3,
+          "measured_calls": 20,
+          "total_messages": 200,
+          "total_ms": 3.12904,
+          "min_ms": 0.129291,
+          "max_ms": 0.179333,
+          "mean_ms": 0.156452,
+          "median_ms": 0.1638125,
+          "p95_ms": 0.175458,
+          "amortized_ms_per_message": 0.015645199999999998,
+          "messages_per_second": 63917.36762713165,
+          "throughput_vs_single": 5.301867665482066
+        },
+        {
+          "batch_size": 50,
+          "warmup_calls": 3,
+          "measured_calls": 20,
+          "total_messages": 1000,
+          "total_ms": 7.485373,
+          "min_ms": 0.356333,
+          "max_ms": 0.410708,
+          "mean_ms": 0.37426865,
+          "median_ms": 0.3750835,
+          "p95_ms": 0.395833,
+          "amortized_ms_per_message": 0.007485373,
+          "messages_per_second": 133593.87701855338,
+          "throughput_vs_single": 11.08144911415904
+        }
+      ],
+      "timing": "External wall time around predict or predict_batch. Nearest-rank P95 per call. Input preparation, loading, warm-ups and output excluded.",
+      "limitations": [
+        "Local sequential measurements depend on hardware, software, inputs and system load.",
+        "Amortized batch cost is not individual request latency. No concurrency, retrieval or network load tested."
+      ]
+    }
+  },
+  "replacement": {
+    "model_sha256": "1893f8736b32702e2d3c17b0c4b60a332e14ed420e0724c3c30fa02770819bb0",
+    "training_sha256": "3de8b0428aabcf80f5537d8f5ffe03cb3e2706b68d01a953f6189689919ba1d2",
+    "original_records": 1000,
+    "usable_records": 1000,
+    "fit_records": 800,
+    "classification": {
+      "positive_class": "greeting",
+      "accuracy": 0.91,
+      "precision": 0.8387096774193549,
+      "recall": 0.8666666666666667,
+      "f1": 0.8524590163934426,
+      "confusion_matrix": [
+        [
+          65,
+          5
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "label_order": [
+        "non_greeting",
+        "greeting"
+      ],
+      "true_negatives": 65,
+      "false_positives": 5,
+      "false_positive_rate": 0.07142857142857142,
+      "false_negatives": 4,
+      "true_positives": 26
+    },
+    "default_routing": {
+      "threshold": 0.9,
+      "total": 100,
+      "actual_greetings": 30,
+      "actual_non_greetings": 70,
+      "routed_to_greeting": 9,
+      "routed_to_rag": 91,
+      "correct_bypasses": 9,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": 21,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.3,
+      "overall_bypass_rate": 0.09,
+      "greeting_route_precision": 1.0
+    },
+    "threshold_comparison": [
+      {
+        "threshold": 0.7,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 21,
+        "routed_to_rag": 79,
+        "correct_bypasses": 21,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 9,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.7,
+        "overall_bypass_rate": 0.21,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 16,
+        "routed_to_rag": 84,
+        "correct_bypasses": 16,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 14,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.5333333333333333,
+        "overall_bypass_rate": 0.16,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 12,
+        "routed_to_rag": 88,
+        "correct_bypasses": 12,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 18,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.4,
+        "overall_bypass_rate": 0.12,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 9,
+        "routed_to_rag": 91,
+        "correct_bypasses": 9,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 21,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.3,
+        "overall_bypass_rate": 0.09,
+        "greeting_route_precision": 1.0
+      },
+      {
+        "threshold": 0.95,
+        "total": 100,
+        "actual_greetings": 30,
+        "actual_non_greetings": 70,
+        "routed_to_greeting": 4,
+        "routed_to_rag": 96,
+        "correct_bypasses": 4,
+        "incorrect_bypasses": 0,
+        "greetings_to_rag": 26,
+        "false_greeting_bypass_rate": 0.0,
+        "greeting_bypass_rate": 0.13333333333333333,
+        "overall_bypass_rate": 0.04,
+        "greeting_route_precision": 1.0
+      }
+    ],
+    "vocabulary": {
+      "complete": {
+        "count": 37,
+        "average_coverage": 1.0,
+        "accuracy": 0.9459459459459459,
+        "routed_to_greeting": 9,
+        "routed_to_rag": 28,
+        "incorrect_bypasses": 0
+      },
+      "partial": {
+        "count": 63,
+        "average_coverage": 0.6752204585537919,
+        "accuracy": 0.8888888888888888,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 63,
+        "incorrect_bypasses": 0
+      },
+      "none": {
+        "count": 0,
+        "average_coverage": null,
+        "accuracy": null,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 0,
+        "incorrect_bypasses": 0
+      }
+    },
+    "mean_vocabulary_coverage": 0.7953888888888889,
+    "categories": {
+      "pure_greeting": {
+        "count": 30,
+        "average_coverage": 0.9225,
+        "accuracy": 0.8666666666666667,
+        "routed_to_greeting": 9,
+        "routed_to_rag": 21,
+        "incorrect_bypasses": 0
+      },
+      "non_greeting": {
+        "count": 25,
+        "average_coverage": 0.7028412698412698,
+        "accuracy": 1.0,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 25,
+        "incorrect_bypasses": 0
+      },
+      "mixed_intent": {
+        "count": 20,
+        "average_coverage": 0.8178571428571428,
+        "accuracy": 0.8,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 20,
+        "incorrect_bypasses": 0
+      },
+      "unfamiliar_vocabulary": {
+        "count": 15,
+        "average_coverage": 0.6257142857142857,
+        "accuracy": 1.0,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 15,
+        "incorrect_bypasses": 0
+      },
+      "conversational": {
+        "count": 10,
+        "average_coverage": 0.855,
+        "accuracy": 0.9,
+        "routed_to_greeting": 0,
+        "routed_to_rag": 10,
+        "incorrect_bypasses": 0
+      }
+    },
+    "benchmark": {
+      "timestamp_utc": "2026-12-15T13:52:35.510615+00:00",
+      "python": "3.12.7",
+      "operating_system": "Darwin 27.2.0",
+      "architecture": "arm64",
+      "logical_cpus": 12,
+      "versions": {
+        "scikit-learn": "1.6.1",
+        "numpy": "2.4.6",
+        "scipy": "1.15.3",
+        "joblib": "1.6.0",
+        "pandas": "3.1.2"
+      },
+      "logging_level": "INFO",
+      "model_bytes": 25680,
+      "vocabulary_size": 1233,
+      "model_sha256": "1893f8736b32702e2d3c17b0c4b60a332e14ed420e0724c3c30fa02770819bb0",
+      "evaluation_sha256": "248045117ae7a790ae07045ed0b258020486cbd168225ee2110cb72e7669efa0",
+      "greeting_threshold": 0.9,
+      "initialization_ms": 1.366208,
+      "single": {
+        "batch_size": 1,
+        "warmup_calls": 20,
+        "measured_calls": 200,
+        "total_messages": 200,
+        "total_ms": 17.669669,
+        "min_ms": 0.077791,
+        "max_ms": 0.303625,
+        "mean_ms": 0.088348345,
+        "median_ms": 0.08156250000000001,
+        "p95_ms": 0.113041,
+        "amortized_ms_per_message": 0.088348345,
+        "messages_per_second": 11318.831156373106
+      },
+      "batches": [
+        {
+          "batch_size": 10,
+          "warmup_calls": 3,
+          "measured_calls": 20,
+          "total_messages": 200,
+          "total_ms": 2.869164,
+          "min_ms": 0.130125,
+          "max_ms": 0.16475,
+          "mean_ms": 0.1434582,
+          "median_ms": 0.1411665,
+          "p95_ms": 0.163542,
+          "amortized_ms_per_message": 0.01434582,
+          "messages_per_second": 69706.7159632562,
+          "throughput_vs_single": 6.158472990738765
+        },
+        {
+          "batch_size": 50,
+          "warmup_calls": 3,
+          "measured_calls": 20,
+          "total_messages": 1000,
+          "total_ms": 8.528877,
+          "min_ms": 0.388084,
+          "max_ms": 0.553833,
+          "mean_ms": 0.42644385,
+          "median_ms": 0.407167,
+          "p95_ms": 0.543375,
+          "amortized_ms_per_message": 0.008528876999999999,
+          "messages_per_second": 117248.73040143504,
+          "throughput_vs_single": 10.35873128431797
+        }
+      ],
+      "timing": "External wall time around predict or predict_batch. Nearest-rank P95 per call. Input preparation, loading, warm-ups and output excluded.",
+      "limitations": [
+        "Local sequential measurements depend on hardware, software, inputs and system load.",
+        "Amortized batch cost is not individual request latency. No concurrency, retrieval or network load tested."
+      ]
+    }
+  },
+  "replacement_minus_original": {
+    "classification": {
+      "accuracy": 0.35,
+      "precision": 0.44165085388994313,
+      "recall": -0.033333333333333326,
+      "f1": 0.3014386082301773,
+      "true_negatives": 36,
+      "false_positives": -36,
+      "false_positive_rate": -0.5142857142857143,
+      "false_negatives": 1,
+      "true_positives": -1
+    },
+    "routing": {
+      "threshold": 0.0,
+      "total": 0,
+      "actual_greetings": 0,
+      "actual_non_greetings": 0,
+      "routed_to_greeting": 9,
+      "routed_to_rag": -9,
+      "correct_bypasses": 9,
+      "incorrect_bypasses": 0,
+      "greetings_to_rag": -9,
+      "false_greeting_bypass_rate": 0.0,
+      "greeting_bypass_rate": 0.3,
+      "overall_bypass_rate": 0.09,
+      "greeting_route_precision": null
+    },
+    "mean_vocabulary_coverage": 0.28686507936507943,
+    "model_bytes": 16192,
+    "vocabulary_size": 806
+  },
+  "limitations": [
+    "Absolute differences use fractions for rates. Undefined precision or a difference involving it is null.",
+    "One synthetic challenge set from the same AI session. No production risk estimate.",
+    "Single local benchmark runs, with the same workload and INFO logging."
+  ]
+}

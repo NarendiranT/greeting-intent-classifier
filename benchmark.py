@@ -1,6 +1,7 @@
 """Time public classifier calls on the evaluation messages, without I/O."""
 
 import json
+import logging
 import os
 import platform
 from datetime import UTC, datetime
@@ -11,6 +12,7 @@ from math import ceil
 from statistics import mean, median
 from time import perf_counter_ns
 
+from logging_config import configure_logging
 from evaluate import DATA, ROOT, load_examples
 from predictor import MODEL_PATH, GreetingClassifier
 
@@ -49,6 +51,7 @@ def measure(predict, inputs: list, size: int, warmups: int, iterations: int) -> 
 
 
 def main() -> None:
+    configure_logging()
     examples, _ = load_examples()
     texts = [row["text"] for row in examples]
     start = perf_counter_ns()
@@ -74,6 +77,11 @@ def main() -> None:
             name: version(name)
             for name in ("scikit-learn", "numpy", "scipy", "joblib", "pandas")
         },
+        logging_level=logging.getLevelName(
+            logging.getLogger("greeting_classifier").getEffectiveLevel()
+        ),
+        model_bytes=MODEL_PATH.stat().st_size,
+        vocabulary_size=len(model._vectorizer.vocabulary_),
         model_sha256=sha256(MODEL_PATH.read_bytes()).hexdigest(),
         evaluation_sha256=sha256(DATA.read_bytes()).hexdigest(),
         greeting_threshold=model.greeting_threshold,
