@@ -1,8 +1,12 @@
+from pathlib import Path
+
 import pandas as pd
 import joblib
 
+BASE_DIR = Path(__file__).resolve().parent
+
 # Load the dataset
-file_path = 'greeting_dataset_4.csv'
+file_path = BASE_DIR / 'greeting_dataset.csv'
 greeting_data = pd.read_csv(file_path)
 
 # Display the first few rows of the dataset
@@ -33,10 +37,8 @@ y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 report = classification_report(y_test, y_pred)
 
-print(accuracy)
-print(report)
-model_path = 'greeting_model.pkl'
-vectorizer_path = 'vectorizer.pkl'
+model_path = BASE_DIR / 'greeting_model.pkl'
+vectorizer_path = BASE_DIR / 'vectorizer.pkl'
 
 joblib.dump(model, model_path)
 joblib.dump(vectorizer, vectorizer_path)

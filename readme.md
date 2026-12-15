@@ -101,7 +101,7 @@ greeting_ml_model/
 │   └── banner.png
 ├── greeting_model.pkl
 ├── vectorizer.pkl
-├── traingingdata.csv
+├── greeting_dataset.csv
 ├── trainer.py
 └── README.md
 ```
@@ -136,20 +136,19 @@ pip install pandas scikit-learn joblib
 
 ### 4. Train the model
 
-Ensure the dataset path in `trainer.py` matches
-the actual CSV filename:
-
-```python
-file_path = "traingingdata.csv"
-```
-
 Run the training script:
 
 ```bash
 python trainer.py
 ```
 
-The script generates:
+The script reads `greeting_dataset.csv` from the same
+directory as `trainer.py`, so it can be run from any
+working directory, for example
+`python /path/to/greeting-intent-classifier/trainer.py`.
+
+The script generates the following files next to
+`trainer.py`:
 
 - `greeting_model.pkl`
 - `vectorizer.pkl`
